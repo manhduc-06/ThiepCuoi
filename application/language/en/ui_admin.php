@@ -460,4 +460,13 @@ return array(
 	'Ảnh cưới{_}' => 'Wedding photos{_}',
 	'ma-rieng' => 'your-code',
 	'trống — khách chưa thấy' => 'empty — hidden from guests',
+	'Đổi nhạc ở đây là khách nghe bài mới ngay. “Phát từ”: chọn đoạn bắt đầu của bài (vd 1:15) để không phát từ đầu.' => 'Music changed here reaches guests right away. “Start at”: pick where the song begins (e.g. 1:15) instead of playing from the start.',
+	'Phát từ' => 'Start at',
+	'Giây (75) hoặc phút:giây (1:15). Để trống = phát từ đầu.' => 'Seconds (75) or minutes:seconds (1:15). Leave empty to play from the beginning.',
+	'Nghe thử ở trình phát bên cạnh, dừng ở đoạn muốn bắt đầu rồi bấm' => 'Play the track in the player next to it, pause where it should start, then click',
+	'Lấy vị trí đang nghe' => 'Use current position',
+	'Đã lưu thời điểm bắt đầu phát.' => 'Start time saved.',
+	'Đã tắt nhạc nền.' => 'Background music turned off.',
+	'Đã chọn nhạc nền — khách nghe bài mới ngay.' => 'Background music selected — guests hear it right away.',
+	'Đã thêm và chọn bài hát — khách nghe bài mới ngay.' => 'Song added and selected — guests hear it right away.',
 );

@@ -136,4 +136,10 @@ return array(
 	'Nhà trai' => 'Groom\'s family',
 	'Nhà gái' => 'Bride\'s family',
 	'Thiệp gửi khách nhà trai / nhà gái chỉ in địa điểm của bên đó và địa điểm chung.' => 'Invitations to the groom\'s / bride\'s guests only list that family\'s venues plus shared ones.',
+	'Phát từ' => 'Start at',
+	'Lấy vị trí đang nghe' => 'Use current position',
+	'Bấm ▶ nghe thử bài đang chọn, dừng ở đoạn muốn bắt đầu rồi bấm' => 'Press ▶ to preview the selected song, pause where it should start, then click',
+	'Giây (75) hoặc phút:giây (1:15). Để trống = phát từ đầu.' => 'Seconds (75) or minutes:seconds (1:15). Leave empty to play from the beginning.',
+	'Phát từ {t}' => 'Starts at {t}',
+	'Phát từ đầu bài' => 'Plays from the beginning',
 );

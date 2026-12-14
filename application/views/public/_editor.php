@@ -29,7 +29,7 @@ $td = ($ed_en && !empty($t['desc_en'])) ? $t['desc_en'] : (isset($t['desc']) ? $
         <?php if ($vip): ?>
         <span class="ed-theme-logo ed-theme-thumb" aria-hidden="true"><img src="<?= asset_url('img/theme-previews/' . $key . '-t.jpg') ?>" alt="" loading="lazy" decoding="async"><?php if ($locked): ?><i class="ed-lock"><svg viewBox="0 0 16 16"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="7" width="10" height="7.5" rx="1.6" fill="currentColor"/></svg></i><?php endif; ?></span>
         <?php else: ?>
-        <span class="ed-theme-logo tl-<?= e($key) ?>" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="#<?= $key === 'songhy' ? 'd-songhy' : ($key === 'demsao' ? 'd-moon' : 'ico-rings') ?>"/></svg></span>
+        <span class="ed-theme-logo tl-<?= e($key) ?>" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="#<?= $key === 'songhy' || $key === 'catgiay' ? 'd-songhy' : ($key === 'demsao' ? 'd-moon' : 'ico-rings') ?>"/></svg></span>
         <?php endif; ?>
         <span class="ed-theme-name"><?= e($tn) ?></span>
       </button>

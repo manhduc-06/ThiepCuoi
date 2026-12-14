@@ -32,7 +32,7 @@ $pub_music = in_array($content_view, array('public/album', 'public/album_locked'
 if ($pub_music): ?>
 <div class="music" data-music data-autoplay="<?= $settings['music_autoplay'] === '1' ? '1' : '0' ?>">
   <button type="button" class="music-btn" aria-label="<?= e(__('Bật/tắt nhạc')) ?>" data-music-toggle>♫</button>
-  <audio src="<?= e($pub_music['url']) ?>" loop preload="none"></audio>
+  <audio src="<?= e($pub_music['url']) ?>" data-start="<?= (int) ($pub_music['start'] ?? 0) ?>" loop preload="none"></audio>
   <span class="music-hint" data-music-hint hidden>♫ <?= e(__('Chạm để nghe nhạc')) ?></span>
 </div>
 <?php endif; ?>

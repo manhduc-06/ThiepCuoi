@@ -116,6 +116,7 @@
 .tl-demsao { background: radial-gradient(circle at 1px 1px, #fff 0 .6px, transparent 1px) 0 0 / 7px 9px, radial-gradient(circle at 70% 25%, #2d3d80, #0d1530 70%); color: #e9c97f; }
 .tl-demsao svg { width: 20px; height: 20px; }
 .tl-datnung { background: radial-gradient(circle at 72% 30%, #d9a05b 0 26%, transparent 27%), linear-gradient(160deg, #f6ede2 20%, #e7c3ad 55%, #a94f32); color: #fff; }
+.tl-catgiay { background: radial-gradient(circle at 50% 100%, #f4eadd 0 38%, transparent 39%), linear-gradient(160deg, #a3202f, #5e121c); color: #d9b877; }
 .tl-hongphan { background: radial-gradient(circle at 70% 72%, #b88976 0 13%, transparent 14%), linear-gradient(160deg, #fff7fa 15%, #fbcad9 55%, #9c4565); color: #fff; }
 /* 10 giao diện VIP: logo = ảnh xem trước thu nhỏ; bản cài máy có ổ khóa (bấm -> hộp giới thiệu, không đổi giao diện).
    20 nút: căn giữa "an toàn" (thừa chỗ thì giữa, thiếu chỗ thì cuộn được từ đầu). */
@@ -197,6 +198,11 @@
 .ed-fx-label select { width: auto; margin: 0; padding: 4px 8px; font-size: 13px; }
 .ed-pop-music { width: 340px; max-width: calc(100vw - 32px); }
 .ed-music-list { display: grid; gap: 2px; max-height: min(360px, 52vh); min-height: 0; overflow-y: auto; align-content: start; }
+.ed-music-start { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 4px; border-top: 1px solid rgba(0,0,0,.08); }
+.ed-music-start label { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-weight: 600; }
+.ed-music-start input { width: 5.5em; }
+.ed-music-start small { flex-basis: 100%; }
+.ed-music-start[hidden] { display: none; }
 .ed-music-row { display: flex; align-items: center; gap: 8px; padding: 6px 4px; border-radius: 8px; font-weight: 400; cursor: pointer; }
 .ed-music-row:hover { background: #f6f1ee; }
 .ed-music-row input { margin: 0; accent-color: var(--accent); }

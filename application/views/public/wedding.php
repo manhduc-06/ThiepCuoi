@@ -253,6 +253,7 @@ $pro_parts[] = $pf;
     </symbol>
   </defs>
 </svg>
+<?php $cg = $draft || $theme === 'catgiay'; if ($cg) include __DIR__ . '/_catgiay.php'; ?>
 <?php $slot = 'defs'; foreach ($pro_parts as $pf) include $pf; ?>
 <?php if (!empty($invite_card)) $this->load->view('public/_invite_card', array('msg_note' => $msg_note));  ?>
 
@@ -279,7 +280,7 @@ $pro_parts[] = $pf;
 <div class="music" data-music data-autoplay="<?= $settings['music_autoplay'] === '1' ? '1' : '0' ?>">
   <button type="button" class="music-btn" aria-label="<?= e(__('Bật/tắt nhạc')) ?>" data-music-toggle>♫</button>
   <?php if ($music): ?>
-    <audio src="<?= e($music['url']) ?>" loop preload="none"></audio>
+    <audio src="<?= e($music['url']) ?>" data-start="<?= (int) ($music['start'] ?? 0) ?>" loop preload="none"></audio>
     <span class="music-hint" data-music-hint hidden>♫ <?= e(__('Chạm để nghe nhạc')) ?></span>
   <?php endif; ?>
 </div>
@@ -344,6 +345,10 @@ if ($music && !$draft && $settings['music_autoplay'] === '1' && empty($invite_ca
     <svg class="hp-fl hp-env-fl"><use href="#d-flora"/></svg>
     <i class="hp-env-back"></i><i class="hp-env-front"></i><b class="hp-seal"><span><?= e($m1) ?></span><span><?= e($m2) ?></span></b>
   </div>
+  <?php if ($cg): ?>
+  <div class="cg-hero" aria-hidden="true"><?= $cg_scene('hero') ?></div>
+  <div class="cg-invite"><p><?= e(__('Trân trọng kính mời')) ?></p><b><?= e($invite ? $invite['name'] : __('Quý khách')) ?></b><span><?= e(__('Đến chung vui cùng gia đình trong ngày trọng đại này')) ?></span></div>
+  <?php endif; ?>
 </section>
 
 <?php $mq =$couple . ($date ? ' · ' . fmt_dmy($date) : ''); ?>
@@ -382,6 +387,7 @@ if ($music && !$draft && $settings['music_autoplay'] === '1' && empty($invite_ca
   <div class="event-row">
     <?= $with_alt(ed_img($img['img.event'], 'img.event', 'photo event-photo', 'm', __('Ảnh lễ cưới')), __('Ảnh lễ cưới {cap_doi}', array('cap_doi' => $couple))) ?>
     <p class="hp-std" aria-hidden="true"><span>Save</span><i>the</i><span>Date</span></p>
+    <?php if ($cg): ?><div class="cg-walk" aria-hidden="true"><?= $cg_scene('walk') ?></div><?php endif; ?>
     <div class="paper event-card">
       <div class="ev-intro"><p class="ev-k"><?= e(__('Trân trọng báo tin lễ thành hôn của')) ?></p><p class="ev-names"><?= $names_line ?></p></div>
       <?= $starchart ?>
@@ -405,6 +411,7 @@ if ($music && !$draft && $settings['music_autoplay'] === '1' && empty($invite_ca
 <section id="location" class="location">
   <?php $slot = 'location'; foreach ($pro_parts as $pf) include $pf; ?>
   <div class="sec-head"><?= ed_text($c, 'c.location_title', 'h2') ?><div class="divider"><span>♥</span></div></div>
+  <?php if (!$draft && $theme === 'catgiay'): include __DIR__ . '/_catgiay_venue.php'; else: ?>
   <div class="events" data-events>
     <?php foreach ($events as $i => $ev): $q = $map_q($ev); $show_map = $draft || trim($ev['address']) !== ''; ?>
     <article class="ev<?= $show_map ? '' : ' ev--nomap' ?>" data-ev-item data-ev-side="<?= e(isset($ev['side']) ? (string) $ev['side'] : '') ?>" data-ev-guess="<?= e($c->event_side(array('title' => $ev['title'], 'place' => $ev['place']))) ?>">
@@ -434,7 +441,10 @@ if ($music && !$draft && $settings['music_autoplay'] === '1' && empty($invite_ca
     </article>
     <?php endforeach; ?>
   </div>
+  <?php endif; ?>
 </section>
+
+<?php if ($cg) include __DIR__ . '/_catgiay_sched.php'; ?>
 
 <section class="quote<?= !$draft && !$has_img('img.quote') ? ' quote--noimg' : '' ?>">
   <?= ed_img($img['img.quote'], 'img.quote', 'quote-bg', 'm', __('Ảnh nền')) ?>
@@ -527,6 +537,7 @@ return ($theme === 'songhy' && $i % 6 === 0) || ($theme === 'tapchi' && ($i % 9 
     <button class="btn btn-accent" type="submit"><?= e(__('Gửi xác nhận')) ?></button>
   </form>
   <div class="paper form-thanks" data-form-thanks role="status" tabindex="-1" hidden></div>
+  <?php if ($cg): ?><div class="cg-door" aria-hidden="true"><?= $cg_scene('door') ?></div><?php endif; ?>
 </section>
 <?php endif; ?>
 
@@ -534,6 +545,7 @@ return ($theme === 'songhy' && $i % 6 === 0) || ($theme === 'tapchi' && ($i % 9 
 <section class="wrap wishes" id="loi-chuc">
   <?php $slot = 'wishes'; foreach ($pro_parts as $pf) include $pf; ?>
   <div class="sec-head"><?= ed_text($c, 'c.wishes_title', 'h2') ?><div class="divider"><span>♥</span></div></div>
+  <?php if ($cg) echo $cg_gate; ?>
   <form class="wish-form paper" method="post" action="<?= base_url('loi-chuc') ?>" data-wish-form data-ajax-form novalidate>
     <?= csrf_field() ?>
     <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -567,6 +579,7 @@ if ($draft && empty($gift)): ?>
 <footer class="wd-foot">
   <?php $slot = 'foot'; foreach ($pro_parts as $pf) include $pf; ?>
   <p class="hp-ty" aria-hidden="true">Thank you</p>
+  <?php if ($cg): ?><div class="cg-bow" aria-hidden="true"><?= $cg_scene('bow') ?></div><?php endif; ?>
   <div class="wd-mono big"><span><?= e($m1) ?></span><i>♡</i><span><?= e($m2) ?></span></div>
   <?= ed_text($c, 'c.footer', 'p') ?>
   <p class="muted small"><?= e($couple) ?><?= $date ? ' · ' . e(vn_date($date, FALSE)) : '' ?></p>

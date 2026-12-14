@@ -210,7 +210,8 @@
 
   var blocked = function () {
     var a = document.activeElement;
-    return document.hidden || root.classList.contains('has-cover') || root.classList.contains('ic-lock') ||
+    // cg-paged: giao diện Cắt giấy lật từng màn, tự trôi + tự lật do theme-catgiay.js lo.
+    return document.hidden || root.classList.contains('cg-paged') || root.classList.contains('has-cover') || root.classList.contains('ic-lock') ||
       document.body.style.overflow === 'hidden' || !!document.querySelector('[data-nav].open') ||
       !!(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName));
   };

@@ -27,6 +27,10 @@ $config['content_text'] = array(
 'c.event_title_bride' => array('Lễ vu quy', 60, FALSE),
 'c.event_text' => array('Cùng đếm ngược tới ngày vui của chúng mình', 200, TRUE),
 'c.location_title' => array('Địa điểm tổ chức', 60, FALSE),
+// Giao diện "Cắt giấy": màn "Lịch trình ngày vui" — mỗi dòng một mốc "giờ + việc"; để trống cả hai thì không có màn này.
+'c.schedule_title' => array('Lịch trình ngày vui', 60, FALSE),
+'c.schedule_groom' => array('', 500, TRUE),
+'c.schedule_bride' => array('', 500, TRUE),
 'c.quote' => array('Yêu nhau không phải là nhìn nhau, mà là cùng nhau nhìn về một hướng.', 200, TRUE),
 'c.album_title' => array('Album ảnh cưới', 60, FALSE),
 'c.upload_title' => array('Bạn có ảnh đẹp của chúng mình?', 80, FALSE),
@@ -123,6 +127,7 @@ $config['themes'] = array(
 'vuonhoa' => array('name' => 'Vườn hoa', 'name_en' => 'Garden', 'desc' => 'Xanh lá vườn hoa, mộc mạc tự nhiên', 'desc_en' => 'Garden green, rustic and natural', 'accent' => '#5c6b3a', 'hero_sizes' => '(max-width: 760px) 68vw, 310px'),
 'demsao' => array('name' => 'Đêm sao', 'name_en' => 'Starry Night', 'desc' => 'Xanh đêm sao, lấp lánh huyền ảo', 'desc_en' => 'Starry night blue, softly sparkling', 'accent' => '#2a3868', 'hero_sizes' => '(max-width: 760px) 65vw, 300px'),
 'datnung' => array('name' => 'Đất nung', 'name_en' => 'Terracotta', 'desc' => 'Nâu đất nung ấm, phong cách boho', 'desc_en' => 'Warm terracotta, boho style', 'accent' => '#a94f32', 'hero_sizes' => '(max-width: 760px) 68vw, 410px'),
+'catgiay' => array('name' => 'Cắt giấy', 'name_en' => 'Paper-cut', 'desc' => 'Đỏ đô & kem, tranh cắt giấy mái ngói, áo dài', 'desc_en' => 'Burgundy and cream, paper-cut roofs and áo dài', 'accent' => '#861726', 'hero_sizes' => '(max-width: 500px) 88vw, 450px'),
 'hongphan' => array('name' => 'Hồng phấn', 'name_en' => 'Blush', 'desc' => 'Hồng phấn, phong bì sáp, ảnh polaroid', 'desc_en' => 'Blush pink, wax-sealed envelope, polaroid photos', 'accent' => '#9c4565', 'hero_sizes' => '100vw'),
 
 

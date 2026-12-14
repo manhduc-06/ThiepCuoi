@@ -1030,7 +1030,7 @@
 
   // Hiệu ứng rơi hợp từng giao diện. Chủ nhà chưa từng tự chọn -> tự áp; đã chọn -> chỉ gợi ý kèm nút "Áp dụng".
   var FX_HINT = { serenity: 'hearts', lavender: 'petals', summer: 'leaves', thiep: 'hearts', hoangkim: 'glitter',
-    songhy: 'blossom', tapchi: 'none', vuonhoa: 'petals', demsao: 'stars', datnung: 'leaves', hongphan: 'hearts',
+    songhy: 'blossom', tapchi: 'none', vuonhoa: 'petals', demsao: 'stars', datnung: 'leaves', hongphan: 'hearts', catgiay: 'none',
     gatsby: 'glitter', cungdinh: 'blossom', ngoctrai: 'snow', dienanh: 'none', provence: 'petals', wabi: 'blossom',
     hongnhung: 'petals', phale: 'glitter', santorini: 'none', lucbao: 'glitter' };
   /** Hiệu ứng đang hiện trên trang (để trả về khi lưu lỗi). */
@@ -1229,12 +1229,43 @@
     var pop = document.createElement('div');
     pop.className = 'ed-pop ed-pop-music';
     pop.innerHTML = '<p><b>' + __('Nhạc nền') + '</b> <span class="small muted">' + __('— khách bấm vào trang là nhạc phát') + '</span></p><div data-list class="ed-music-list">' + __('Đang tải…') + '</div>' +
+      '<div class="ed-music-start" data-m-start hidden><label>' + __('Phát từ') + ' <input type="text" placeholder="0:00" size="6" data-m-start-in></label>' +
+      '<button type="button" class="btn btn-ghost btn-sm" data-m-here title="' + __('Bấm ▶ nghe thử bài đang chọn, dừng ở đoạn muốn bắt đầu rồi bấm') + '">' + __('Lấy vị trí đang nghe') + '</button>' +
+      '<button type="button" class="btn btn-accent btn-sm" data-m-save>' + __('Lưu') + '</button>' +
+      '<small class="muted">' + __('Giây (75) hoặc phút:giây (1:15). Để trống = phát từ đầu.') + '</small></div>' +
       '<button type="button" class="btn btn-ghost btn-sm" data-m-up>' + UP_LABEL + '</button>' +
       '<p class="small muted">' + __('Chỉ tải bài bạn có quyền sử dụng. Bài "Có sẵn" là nhạc bản quyền tự do / CC BY; bài hát cưới phổ biến bạn tự tải file về máy rồi chọn.') + '</p>';
     document.body.appendChild(pop);
     placePop(pop);
+    // "Phát từ" của bài đang chọn (lưu thẳng, không thuộc bản nháp).
+    var cur = { id: '', url: '', start: 0 };
+    var fmt = function (t) { t = Math.floor(t || 0); return t > 0 ? Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2) : ''; };
+    var sbar = pop.querySelector('[data-m-start]'), sin = pop.querySelector('[data-m-start-in]');
+    var showStart = function (r) {
+      var m = (r.list || []).filter(function (x) { return x.id === r.current; })[0];
+      cur = m ? { id: m.id, url: m.url, start: +r.start || +m.start || 0 } : { id: '', url: '', start: 0 };
+      sbar.hidden = !cur.id;
+      sin.value = fmt(cur.start);
+    };
+    pop.querySelector('[data-m-here]').addEventListener('click', function () {
+      var t = preview.src === cur.url && preview.currentTime > 0 ? preview.currentTime : 0;
+      if (!(t > 0)) return AC.toast(__('Bấm ▶ nghe thử bài đang chọn, dừng ở đoạn muốn bắt đầu rồi bấm'));
+      sin.value = fmt(t);
+    });
+    var saveStart = function () {
+      if (!cur.id) return;
+      AC.post(url('admin/content/music'), { action: 'start', id: cur.id, start: sin.value.trim() }).then(function (res) {
+        if (!res.ok) return fail(res);
+        draw(res);
+        setAudio(res.url, res.start);
+        AC.toast((res.start > 0 ? __('Phát từ {t}', { t: fmt(res.start) }) : __('Phát từ đầu bài')) + ' ✓');
+      });
+    };
+    pop.querySelector('[data-m-save]').addEventListener('click', saveStart);
+    sin.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); saveStart(); } });
     var draw = function (r) {
       if (!r.ok) return fail(r);
+      showStart(r);
       var box = pop.querySelector('[data-list]');
       box.innerHTML = '';
       var rows = [{ id: '', title: __('Tắt nhạc nền'), credit: '', builtin: true }].concat(r.list);
@@ -1251,7 +1282,8 @@
         radio.addEventListener('change', function () {
           AC.post(url('admin/content/music'), { action: 'select', id: m.id }).then(function (res) {
             if (!res.ok) return fail(res);
-            setAudio(res.url);
+            setAudio(res.url, res.start);
+            showStart(res);
             markDirty();
             AC.toast(m.id ? __('Nhạc nền: {name}', { name: m.title }) : __('Đã tắt nhạc nền'));
           });
@@ -1262,13 +1294,18 @@
           var on = preview.src === m.url && !preview.paused;
           pop.querySelectorAll('.ed-music-play').forEach(function (b) { b.textContent = '▶'; });
           if (on) { preview.pause(); return; }
-          preview.src = m.url; preview.play(); play.textContent = '❚❚';
+          if (preview.src !== m.url) {   // nghe thử từ "Phát từ" của bài (nếu có)
+            preview.src = m.url;
+            var st = m.id === cur.id ? cur.start : (+m.start || 0);
+            if (st > 0) preview.addEventListener('loadedmetadata', function () { try { preview.currentTime = st; } catch (e2) { /* bỏ qua */ } }, { once: true });
+          }
+          preview.play(); play.textContent = '❚❚';
         });
         var del = row.querySelector('.ed-music-del');
         if (del) del.addEventListener('click', function (e) {
           e.preventDefault();
           if (!window.confirm(__('Xóa bài "{name}" khỏi thư viện?', { name: m.title }))) return;
-          AC.post(url('admin/content/music'), { action: 'delete', id: m.id }).then(function (res) { draw(res); setAudio(res.url); markDirty(); });
+          AC.post(url('admin/content/music'), { action: 'delete', id: m.id }).then(function (res) { draw(res); setAudio(res.url, res.start); markDirty(); });
         });
         box.appendChild(row);
       });
@@ -1306,7 +1343,7 @@
             }).then(function (res) {
               btn.disabled = false; need.textContent = __('Cần tải bài');
               if (!res.ok) return fail(res);
-              draw(res); setAudio(res.url); markDirty(); AC.toast(__('Nhạc nền: {name}', { name: sg.name }) + ' ✓');
+              draw(res); setAudio(res.url, res.start); markDirty(); AC.toast(__('Nhạc nền: {name}', { name: sg.name }) + ' ✓');
               var a = music.querySelector('audio');
               if (a) {   // phát ngay bài vừa tải (người dùng vừa bấm -> trình duyệt cho phát)
                 preview.pause();
@@ -1339,16 +1376,17 @@
         }).then(function (res) {
           btn.disabled = false; btn.textContent = UP_LABEL;
           if (!res.ok) return fail(res);
-          draw(res); setAudio(res.url); markDirty(); AC.toast(__('Đã thêm và chọn bài hát ✓'));
+          draw(res); setAudio(res.url, res.start); markDirty(); AC.toast(__('Đã thêm và chọn bài hát ✓'));
         });
       });
     });
   };
-  var setAudio = function (src) {
+  var setAudio = function (src, start) {
     var a = music.querySelector('audio');
     if (!src) { if (a) { a.pause(); a.remove(); } music.classList.remove('playing'); return; }
     if (!a) { a = document.createElement('audio'); a.loop = true; a.preload = 'none'; music.appendChild(a); }
     if (a.getAttribute('src') !== src) a.src = src;
+    if (start > 0) a.setAttribute('data-start', String(start)); else a.removeAttribute('data-start');
   };
   if (music) {
     music.querySelector('[data-music-toggle]').addEventListener('click', function (e) {

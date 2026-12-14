@@ -178,7 +178,7 @@ $admin_lang_v = isset($s['admin_lang']) && $s['admin_lang'] === 'en' ? 'en' : 'v
 <section class="panel stack" id="nhac">
   <h2><?= e(__('Nhạc nền')) ?></h2>
   <p class="small muted"><?= e(__('Nhạc tự phát khi khách vào trang (bật/tắt ở mục Xác nhận tham dự & thiệp phía trên); nếu trình duyệt chặn, khách chạm "Mở thiệp" là nhạc chạy. Bài "Có sẵn" là nhạc bản quyền tự do hoặc CC BY (có ghi công ở chân trang); tải thêm bài của bạn (MP3/M4A, tối đa 20 MB) nếu bạn có quyền sử dụng.')) ?></p>
-  <p class="small muted draft-note"><?= e(__('Đổi nhạc: khách nghe bài mới sau khi bấm “Cho khách xem” trên')) ?> <a href="<?= base_url() ?>"><?= e(__('trang sửa')) ?></a>.</p>
+  <p class="small muted"><?= e(__('Đổi nhạc ở đây là khách nghe bài mới ngay. “Phát từ”: chọn đoạn bắt đầu của bài (vd 1:15) để không phát từ đầu.')) ?></p>
   <form method="post" action="<?= base_url('admin/settings/music') ?>" class="music-list" data-music-form>
     <?= csrf_field() ?>
     <button type="submit" class="sr-only" tabindex="-1" aria-hidden="true"><?= e(__('Chọn')) ?></button><?php  ?>
@@ -188,6 +188,13 @@ $admin_lang_v = isset($s['admin_lang']) && $s['admin_lang'] === 'en' ? 'en' : 'v
         <label class="radio"><input type="radio" name="music" value="<?= e($m['id']) ?>" <?= $music_cur === $m['id'] ? 'checked' : '' ?>>
           <span><b><?= e($m['title']) ?></b><br><small class="muted"><?= e($m['credit'] ?: ($m['builtin'] ? __('Có sẵn') : __('Bạn tải lên'))) ?></small></span></label>
         <audio controls preload="none" src="<?= e($m['url']) ?>"></audio>
+        <?php $st = (int) $m['start']; $st_txt = $st > 0 ? sprintf('%d:%02d', intdiv($st, 60), $st % 60) : ''; ?>
+        <div class="music-start" data-music-start>
+          <label class="small"><?= e(__('Phát từ')) ?>
+            <input type="text" name="starts[<?= e($m['id']) ?>]" value="<?= e($st_txt) ?>" placeholder="0:00" pattern="\d{1,5}(:\d{1,2}){0,2}" size="6" title="<?= e(__('Giây (75) hoặc phút:giây (1:15). Để trống = phát từ đầu.')) ?>"></label>
+          <button type="button" class="btn btn-ghost btn-sm" data-music-start-here title="<?= e(__('Nghe thử ở trình phát bên cạnh, dừng ở đoạn muốn bắt đầu rồi bấm')) ?>"><?= e(__('Lấy vị trí đang nghe')) ?></button>
+          <button type="submit" class="btn btn-ghost btn-sm" name="save_start" value="1"><?= e(__('Lưu')) ?></button>
+        </div>
         <?php if (!$m['builtin']): ?><button class="btn btn-ghost btn-sm" name="delete" value="<?= e($m['id']) ?>" type="submit" onclick="return confirm(<?= e(json_encode(__('Xóa bài này?'), JSON_UNESCAPED_UNICODE)) ?>)"><?= e(__('Xóa')) ?></button><?php endif; ?>
       </div>
     <?php endforeach; ?>

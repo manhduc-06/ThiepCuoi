@@ -23,6 +23,7 @@ if (empty($invite_card)): list($p_x, $p_y, $p_z) = $this->content_model->image_p
 <link rel="stylesheet" href="<?= asset_url('css/wedding.css') ?>">
 <link rel="stylesheet" href="<?= asset_url('css/wedding-themes.css') ?>">
 <link rel="stylesheet" href="<?= asset_url('css/theme-hongphan.css') ?>">
+<?php if ($draft || $theme === 'catgiay'): ?><link rel="stylesheet" href="<?= asset_url('css/theme-catgiay.css') ?>"><?php endif; ?>
 <?php 
 if (pro_enabled()): foreach ($this->content_model->registry('themes') as $pk => $pt): if (!empty($pt['pro']) && ($draft || $pk === $theme) && is_file(FCPATH . 'assets/css/pro/' . $pk . '.css')): ?>
 <link rel="stylesheet" href="<?= asset_url('css/pro/' . $pk . '.css') ?>">
@@ -40,6 +41,7 @@ if (pro_enabled()): foreach ($this->content_model->registry('themes') as $pk => 
 <script src="<?= asset_url('js/app.js') ?>"></script>
 <script src="<?= asset_url('js/music.js') ?>"></script>
 <script src="<?= asset_url('js/wedding.js') ?>"></script>
+<?php if (!$draft && $theme === 'catgiay'): ?><script src="<?= asset_url('js/theme-catgiay.js') ?>"></script><?php endif; ?>
 <?php if (!empty($invite_card)): ?><script src="<?= asset_url('js/invite-card.js') ?>"></script><?php endif; ?>
 <?php if (!empty($gift)): ?><?php if (!$draft): ?><script src="<?= asset_url('js/vendor/qrcode.js') ?>"></script><?php endif; ?><script src="<?= asset_url('js/gift.js') ?>" defer></script><?php endif; ?>
 <?php if ($draft): ?>

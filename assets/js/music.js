@@ -15,12 +15,15 @@
     };
     // Chuyển trang (album -> trang chủ) không phát lại nhạc từ đầu: nhớ vị trí đang nghe trong phiên.
     var resumed = false, pendingAt = null;   // pendingAt: vị trí cũ đang chờ tua tới (chưa tua xong)
+    var startOf = function (audio) { return Math.max(0, parseFloat(audio.getAttribute('data-start')) || 0); };
     var resume = function (audio) {
       if (resumed) return;
       resumed = true;
       var saved = (ss('wd-music-pos') || '').split('|');
-      if (saved[0] === audio.getAttribute('src') && parseFloat(saved[1]) > 0) {
-        var at = parseFloat(saved[1]), done = false, timer = 0;
+      // Chưa nghe dở bài này trong phiên -> phát từ thời điểm "Phát từ" đặt ở Cài đặt (data-start, giây).
+      var at = saved[0] === audio.getAttribute('src') && parseFloat(saved[1]) > 0 ? parseFloat(saved[1]) : startOf(audio);
+      if (at > 0) {
+        var done = false, timer = 0;
         var events = ['loadedmetadata', 'progress', 'canplay'];
         var finish = function () {
           if (done) return;
@@ -60,6 +63,15 @@
     var audio0 = music.querySelector('audio');
     setState(!!audio0 && !audio0.paused);
     if (audio0) {
+      // Có "Phát từ": thuộc tính loop luôn quay về 0:00, nên tự lặp — hết bài thì tua về điểm bắt đầu rồi phát tiếp.
+      if (startOf(audio0) > 0) {
+        audio0.loop = false;
+        audio0.addEventListener('ended', function () {
+          var st = startOf(audio0);
+          try { audio0.currentTime = st; } catch (e) { /* bỏ qua */ }
+          audio0.play().catch(function () {});
+        });
+      }
       audio0.addEventListener('play', function () { setState(true); });
       audio0.addEventListener('pause', function () { setState(false); });
       audio0.addEventListener('ended', function () { setState(false); });

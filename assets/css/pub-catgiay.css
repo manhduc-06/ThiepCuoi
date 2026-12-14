@@ -1,0 +1,57 @@
+/* Trang phụ của khách (/a/<album>, /gui-anh, album khóa) khi trang cưới dùng giao diện "Cắt giấy".
+   Nạp SAU pub-theme.css và theme-catgiay.css (lấy biến màu, chữ, vân giấy, chữ 囍 từ đó): cùng một cột "thiệp điện thoại" 500px
+   giữa nền đỏ đô như trang cưới, tiêu đề đỏ đô chữ đứng + vạch thoi, ảnh viền chỉ mảnh lệch 3px như album trên trang cưới. */
+
+html[data-theme="catgiay"] body.pub {
+  max-width: 500px; min-height: 100vh; min-height: 100svh; margin: 0 auto; display: flex; flex-direction: column;
+  background: var(--cg-grain), var(--page); color: var(--ink); font: 400 1.04rem/1.6 var(--f-body);
+  box-shadow: 0 0 60px rgba(0, 0, 0, .35);
+}
+html[data-theme="catgiay"] body.pub > main { flex: 1 0 auto; }
+
+/* Thanh đầu: tên cô dâu chú rể bên trái như logo, menu chữ hoa giãn rộng. */
+html[data-theme="catgiay"] .pub-nav { position: sticky; top: 0; z-index: 30; align-items: center; gap: 10px; padding: 6px 16px; background: rgba(244, 234, 221, .96);
+  border-bottom: 1px solid var(--line); box-shadow: 0 6px 18px rgba(94, 18, 28, .06); }
+html[data-theme="catgiay"] .pub-brand { font: 400 1.15rem/44px var(--f-head); color: var(--accent); letter-spacing: .02em; }
+html[data-theme="catgiay"] .pub-nav nav { gap: 12px; }
+html[data-theme="catgiay"] .pub-nav nav a { font: 400 .78rem var(--f-head); letter-spacing: .16em; text-transform: uppercase; color: var(--ink); }
+html[data-theme="catgiay"] .pub-nav nav a:hover { color: var(--accent); }
+
+/* Đầu album: ← quay lại, tiêu đề + vạch thoi, số ảnh. */
+html[data-theme="catgiay"] body.pub .wrap { padding: 40px 22px 26px; }
+html[data-theme="catgiay"] body.pub .back { font: italic 400 1rem var(--f-body); color: var(--accent); text-decoration: none; }
+html[data-theme="catgiay"] body.pub .page-title { margin: 6px 0 0; font: 400 clamp(2rem, 8.4vw, 2.4rem)/1.2 var(--f-head); color: var(--accent); }
+html[data-theme="catgiay"] body.pub .page-title::after { content: ""; display: block; width: 140px; height: 14px; margin: 12px auto 0; background: var(--accent-2);
+  -webkit-mask: var(--div) center / contain no-repeat; mask: var(--div) center / contain no-repeat; }
+html[data-theme="catgiay"] body.pub .album-head > .muted { margin-top: 12px; font: 400 .85rem var(--f-head); letter-spacing: .24em; text-transform: uppercase; color: var(--accent-2); }
+html[data-theme="catgiay"] body.pub .album-desc { font-style: italic; color: var(--muted); }
+html[data-theme="catgiay"] body.pub .album-actions { margin-top: 14px; gap: 12px 18px; }
+html[data-theme="catgiay"] body.pub .album-actions > .muted { font: 400 .85rem var(--f-head); letter-spacing: .2em; text-transform: uppercase; color: var(--accent-2); }
+
+/* Nút: đỏ đô vuông góc nhẹ; nút phụ là chữ gạch chân như "Xem đường đi" trên trang cưới. */
+html[data-theme="catgiay"] body.pub .btn { border-radius: 3px; font: 400 1rem var(--f-ui); letter-spacing: .04em; }
+html[data-theme="catgiay"] body.pub .btn-accent { background: var(--accent); color: #fbf1e4; box-shadow: 0 6px 14px -8px rgba(94, 18, 28, .7); }
+html[data-theme="catgiay"] body.pub .btn-ghost { min-height: 0; padding: 4px 0; border: 0; border-radius: 0; background: none; color: var(--accent);
+  font-style: italic; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+
+/* Lưới ảnh: 2 cột so le, mỗi ảnh viền chỉ mảnh lệch ra 3px. */
+html[data-theme="catgiay"] body.pub .gallery-wrap { padding: 0 22px 40px; }
+html[data-theme="catgiay"] body.pub .gallery { columns: 2; column-gap: 14px; }
+html[data-theme="catgiay"] body.pub .g-item { margin: 0 3px 14px; border-radius: 0; overflow: visible; background: var(--soft); outline: 1px solid var(--line); outline-offset: 3px; }
+html[data-theme="catgiay"] body.pub .g-item img { display: block; }
+html[data-theme="catgiay"] body.pub .g-item:hover { outline-color: var(--accent-2); }
+html[data-theme="catgiay"] body.pub .g-item:hover img { transform: none; }
+
+/* Chân trang: chữ 囍 vàng nhỏ + tên đôi bạn. */
+html[data-theme="catgiay"] .pub-foot { padding: 20px 22px 44px; font: italic 400 1.15rem/1.5 var(--f-head); color: var(--accent); }
+html[data-theme="catgiay"] .pub-foot::before { content: ""; display: block; width: 30px; height: 30px; margin: 0 auto 12px; background: var(--cg-gold);
+  -webkit-mask: var(--cg-hy) center / contain no-repeat; mask: var(--cg-hy) center / contain no-repeat; }
+
+/* Nút nhạc ở góc dưới của cột 500px (không đè lên thanh đầu). */
+html[data-theme="catgiay"] body.pub .music { top: auto; bottom: 16px; right: max(16px, calc(50% - 250px + 16px)); }
+
+/* Trang gửi ảnh / album khóa: ô thả ảnh và thẻ giấy cùng tông. */
+html[data-theme="catgiay"] body.pub .drop { border: 1.5px dashed var(--accent-2); border-radius: 3px; background: var(--paper); }
+html[data-theme="catgiay"] body.pub :is(input, textarea, select) { border-radius: 2px; background: #fffaf3; }
+html[data-theme="catgiay"] body.pub .up-item { border-radius: 3px; }
+html[data-theme="catgiay"] body.pub .upload-page > :is(.page-title, .muted) { text-align: center; }

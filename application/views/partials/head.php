@@ -28,6 +28,10 @@ $pub_pro = 'css/pro/' . $pub_t . '.css';
 <?php if ($pub_pro !== ''): ?><link rel="stylesheet" href="<?= asset_url($pub_pro) ?>">
 <?php endif; ?>
 <link rel="stylesheet" href="<?= asset_url('css/pub-theme.css') ?>">
+<?php if ($pub_t === 'catgiay'): ?>
+<link rel="stylesheet" href="<?= asset_url('css/theme-catgiay.css') ?>">
+<link rel="stylesheet" href="<?= asset_url('css/pub-catgiay.css') ?>">
+<?php endif; ?>
 <?php else: ?>
 <style>:root{--accent:<?= e($theme_accent) ?>}</style>
 <?php endif; ?>

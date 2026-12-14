@@ -292,14 +292,24 @@ flash('error', __('Không nhận được file nhạc (tối đa 20 MB).'));
 } else {
 $_vns83aj = $this->content_model->save_music($_vx87hia['tmp_name'], $_vx87hia['name'], (string) $this->input->post('suggest'));
 flash(preg_match('/^[a-f0-9]{32}\./', $_vns83aj) ? 'success' : 'error',
-preg_match('/^[a-f0-9]{32}\./', $_vns83aj) ? __('Đã thêm và chọn bài hát. Bấm “Cho khách xem” trên trang sửa để khách nghe.') : $_vns83aj);
+preg_match('/^[a-f0-9]{32}\./', $_vns83aj) ? __('Đã thêm và chọn bài hát — khách nghe bài mới ngay.') : $_vns83aj);
 }
 } else {
-$_vpjb12i = $this->content_model->select_music((string) $this->input->post('music'));
-flash($_vpjb12i ? 'success' : 'error', $_vpjb12i ? ((string) $this->input->post('music') === ''
-? __('Đã tắt nhạc nền. Bấm “Cho khách xem” trên trang sửa để áp dụng cho khách.')
-: __('Đã chọn nhạc nền. Bấm “Cho khách xem” trên trang sửa để khách nghe.')) : __('Bài hát không hợp lệ.'));
+$starts = $this->input->post('starts');
+if (is_array($starts)) {
+$this->content_model->set_music_starts($starts);
 }
+$_vpjb12i = $this->content_model->select_music((string) $this->input->post('music'));
+flash($_vpjb12i ? 'success' : 'error', $_vpjb12i ? ($this->input->post('save_start') !== NULL
+? __('Đã lưu thời điểm bắt đầu phát.')
+: ((string) $this->input->post('music') === ''
+? __('Đã tắt nhạc nền.')
+: __('Đã chọn nhạc nền — khách nghe bài mới ngay.'))) : __('Bài hát không hợp lệ.'));
+}
+// Đổi nhạc ở Cài đặt có hiệu lực ngay cho khách (như tên cô dâu chú rể), không đợi “Cho khách xem”:
+// trước đây chỉ đổi bản nháp nên tải bài mới lên mà trang khách vẫn phát bài cũ.
+$this->content_model->publish_keys(array('music' => (string) $this->settings_model->get('music', '')));
+$this->content_model->gc();
 redirect('admin/settings#nhac');
 }
 public function password()

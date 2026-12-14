@@ -647,6 +647,18 @@
         leaving = true;
         mform.submit();   // submit() không phát sự kiện submit -> không hỏi lần 2
       });
+      // "Phát từ": lấy vị trí đang nghe ở trình phát của bài -> điền vào ô (phút:giây), bấm Lưu để áp dụng.
+      mform.querySelectorAll('[data-music-start-here]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var item = b.closest('.music-item');
+          var a = item && item.querySelector('audio');
+          var inp = item && item.querySelector('[data-music-start] input');
+          if (!a || !inp) return;
+          var t = Math.floor(a.currentTime || 0);
+          inp.value = t > 0 ? Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2) : '';
+          inp.focus();
+        });
+      });
     }
   }
 

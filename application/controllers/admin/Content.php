@@ -146,6 +146,10 @@ return json_out(array('ok' => FALSE, 'error' => __('Bài hát không có trong t
 if ($_vthu856 === 'delete') {
 $this->content_model->delete_music($_vu0f4lc);
 }
+// "Phát từ" (giây hoặc phút:giây) của một bài: lưu thẳng, khách nghe từ vị trí mới ngay (không thuộc bản nháp).
+if ($_vthu856 === 'start') {
+$this->content_model->set_music_starts(array($_vu0f4lc => (string) $this->input->post('start')));
+}
 if ($_vthu856 === 'upload' || isset($_FILES['music'])) {
 $_vdm389f = $this->uploaded('music', 20);
 if (is_string($_vdm389f)) {
@@ -158,7 +162,7 @@ return json_out(array('ok' => FALSE, 'error' => $_vd50hgx), 422);
 }
 $_vf7o60e = $this->content_model->music();
 json_out(array('ok' => TRUE, 'list' => $this->content_model->music_list(), 'current' => $_vf7o60e ? $_vf7o60e['id'] : '',
-'url' => $_vf7o60e ? $_vf7o60e['url'] : NULL, 'suggestions' => $this->content_model->music_suggestions()));
+'url' => $_vf7o60e ? $_vf7o60e['url'] : NULL, 'start' => $_vf7o60e ? $_vf7o60e['start'] : 0, 'suggestions' => $this->content_model->music_suggestions()));
 }
 
 private function uploaded($_vugdb77, $_vkp814x = NULL)

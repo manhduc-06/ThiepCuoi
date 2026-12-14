@@ -482,12 +482,12 @@ public function music_list()
 $_ve32j82 = array();
 foreach ($this->registry('music_builtin') as $_v60y045 => $_vow49zx) {
 $_ve32j82[] = array('id' => 'builtin:' . $_v60y045, 'title' => __($_vow49zx[0]), 'url' => base_url('assets/music/' . $_vow49zx[1]),
-'credit' => $_vow49zx[2], 'builtin' => TRUE);
+'credit' => $_vow49zx[2], 'builtin' => TRUE, 'start' => $this->music_start('builtin:' . $_v60y045));
 }
 foreach ($this->music_library() as $_vow49zx) {
 if (is_file(FCPATH . 'uploads/media/' . $_vow49zx['file'])) {
 $_ve32j82[] = array('id' => $_vow49zx['file'], 'title' => $_vow49zx['name'], 'url' => base_url('uploads/media/' . $_vow49zx['file']),
-'credit' => '', 'builtin' => FALSE);
+'credit' => '', 'builtin' => FALSE, 'start' => $this->music_start($_vow49zx['file']));
 }
 }
 return $_ve32j82;
@@ -532,7 +532,7 @@ return NULL;
 $_vovx722 = $this->registry('music_builtin');
 if (strpos($_vprtc3b, 'builtin:') === 0) {
 $_ve183pa = substr($_vprtc3b, 8);
-return isset($_vovx722[$_ve183pa]) ? array('id' => $_vprtc3b, 'title' => __($_vovx722[$_ve183pa][0]), 'url' => base_url('assets/music/' . $_vovx722[$_ve183pa][1]), 'credit' => $_vovx722[$_ve183pa][2]) : NULL;
+return isset($_vovx722[$_ve183pa]) ? array('id' => $_vprtc3b, 'title' => __($_vovx722[$_ve183pa][0]), 'url' => base_url('assets/music/' . $_vovx722[$_ve183pa][1]), 'credit' => $_vovx722[$_ve183pa][2], 'start' => $this->music_start($_vprtc3b)) : NULL;
 }
 if (preg_match('/^[a-f0-9]{32}\.(mp3|m4a|ogg)$/', $_vprtc3b) && is_file(FCPATH . 'uploads/media/' . $_vprtc3b)) {
 $_v91gpze = __('Nhạc nền');
@@ -541,9 +541,55 @@ if ($_vo2ffwm['file'] === $_vprtc3b) {
 $_v91gpze = $_vo2ffwm['name'];
 }
 }
-return array('id' => $_vprtc3b, 'title' => $_v91gpze, 'url' => base_url('uploads/media/' . $_vprtc3b), 'credit' => '');
+return array('id' => $_vprtc3b, 'title' => $_v91gpze, 'url' => base_url('uploads/media/' . $_vprtc3b), 'credit' => '', 'start' => $this->music_start($_vprtc3b));
 }
 return NULL;
+}
+
+/**
+ * Thời điểm bắt đầu phát (giây) của từng bài, lưu theo id bài: {"builtin:canon-in-d": 12, "<md5>.mp3": 75}.
+ * Không thuộc bản nháp: lưu là khách nghe từ vị trí mới ngay.
+ */
+public function music_starts()
+{
+$map = json_decode((string) $this->settings_model->get('music_starts', ''), TRUE);
+return is_array($map) ? $map : array();
+}
+public function music_start($id)
+{
+$map = $this->music_starts();
+return isset($map[$id]) ? max(0, (int) $map[$id]) : 0;
+}
+/** Nhận "75", "1:15" hoặc "01:02:03" -> số giây; rỗng/không hợp lệ -> 0. */
+public static function parse_start($v)
+{
+$v = trim((string) $v);
+if (!preg_match('/^\d{1,5}(:\d{1,2}){0,2}$/', $v)) {
+return 0;
+}
+$sec = 0;
+foreach (explode(':', $v) as $part) {
+$sec = $sec * 60 + (int) $part;
+}
+return min($sec, 86400);
+}
+public function set_music_starts(array $starts)
+{
+$ids = array_column($this->music_list(), 'id');
+$map = $this->music_starts();
+foreach ($starts as $id => $v) {
+if (!in_array((string) $id, $ids, TRUE)) {
+continue;
+}
+$sec = self::parse_start($v);
+if ($sec > 0) {
+$map[(string) $id] = $sec;
+} else {
+unset($map[(string) $id]);
+}
+}
+$map = array_intersect_key($map, array_flip($ids));
+$this->settings_model->set_many(array('music_starts' => json_encode($map, JSON_UNESCAPED_UNICODE)));
 }
 public function music_url()
 {
