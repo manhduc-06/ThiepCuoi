@@ -24,7 +24,7 @@ $out['time'] = sprintf('%02d:%02d', (int) $tm[1][0], isset($tm[2]) ? min(59, (in
 $s = substr($s, 0, $tm[0][1]) . ' ' . substr($s, $tm[0][1] + strlen($tm[0][0]));
 }
 // Phần chữ còn lại sau khi rút ngày giờ: bỏ tên thứ và dấu câu thừa; còn gì có nghĩa (vd "đón khách") thì in thêm.
-$s = preg_replace('/chủ\s*nhật|thứ\s*(?:hai|ba|tư|năm|sáu|bảy|[2-7])|(?:sun|mon|tues|wednes|thurs|fri|satur)day|\b(?:lúc|vào|at|on)\b/iu', ' ', $s);
+$s = preg_replace('/chủ\s*nhật|thứ\s*(?:hai|ba|tư|năm|sáu|bảy|[2-7])|(?:sun|mon|tues|wednes|thurs|fri|satur)day|\b(?:lúc|vào|at|on)\b|(?<!\pL)ngày(?!\pL)/iu', ' ', $s);
 $out['rest'] = ($out['iso'] !== '' || $out['time'] !== '') ? trim(preg_replace('/\s+/u', ' ', $s), " \t,;.-–—·|") : $out['rest'];
 return $out;
 };

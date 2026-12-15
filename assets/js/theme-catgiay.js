@@ -57,6 +57,7 @@
     [].forEach.call(p.el.querySelectorAll('.cg-swapped'), function (b) { b.classList.remove('cg-swapped'); });   // vào màn: chạy hoạt cảnh đầy đủ
     p.el.classList.add('cg-on');
     if (!reduced && cur !== -1) p.el.classList.add(dir < 0 ? 'cg-back' : 'cg-fwd');
+    if (cur !== -1) { var hint = $('[data-music-hint]'); if (hint) hint.hidden = true; }   // như khi cuộn: khách đã tương tác -> tắt gợi ý nhạc
     cur = i;
     var first = i === 0, last = i === pages.length - 1;
     btnPrev.hidden = first;
