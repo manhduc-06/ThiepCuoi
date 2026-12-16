@@ -184,7 +184,7 @@
           if (done && r.title) {
             done.hidden = false;
             done.querySelector('[data-rsvp-done-title]').textContent = r.title;
-            done.querySelector('[data-rsvp-done-sub]').textContent = (r.status === 'yes' ? __('Số người: {n}.', { n: r.guests }) + ' ' : '') + __('Muốn đổi câu trả lời? Chọn lại bên dưới.');
+            done.querySelector('[data-rsvp-done-sub]').textContent = (r.status === 'yes' ? ' · ' + __('{n} người', { n: r.guests }) : '');
           }
           // Thiệp mời riêng (nếu có) cập nhật theo câu trả lời mới (R2-23) — invite-card.js lắng nghe.
           document.dispatchEvent(new CustomEvent('ac:rsvp', { detail: r }));

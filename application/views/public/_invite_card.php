@@ -31,6 +31,18 @@ $ic_answered = $ic_status !== 'pending';
 $ic_key = 'ac-card:' . $invite['code'];
 $v = $voice; 
 $ic_style = $card_style;
+// Cắt giấy: thiệp gọn — bỏ đoạn lời mời tự sinh (chỉ giữ khi chủ nhà tự viết riêng), bỏ địa chỉ (đã có "Chỉ đường"),
+// âm lịch rút gọn, giờ ở từng lễ bỏ phần ngày nếu trùng ngày cưới.
+$ic_cg = $ic_style === 'catgiay';
+if ($ic_cg) {
+if (trim((string) ($invite['invite_text'] ?? '')) === '') $card_text = '';
+$lunar_text = preg_replace('/^Tức ngày (\d+) tháng (\d+) năm (.+?) \(Âm lịch\)$/u', '$1/$2 $3 (Âm lịch)', (string) $lunar_text);
+}
+$ic_ev_time = function ($t) use ($ic_cg, $card_day) {
+$t = (string) $t;
+if (!$ic_cg || !$card_day) return $t;
+return trim(preg_replace('~\s*(?:ngày\s*)?0?' . (int) $card_day['d'] . '\s*[/.\-]\s*0?' . (int) $card_day['m'] . '\s*[/.\-]\s*' . $card_day['y'] . '~u', '', $t), " \t,;·-–");
+};
 
 $ic_photo = '';
 $ic_photo_srcset = '';
@@ -112,9 +124,10 @@ $ic_fam = array_reverse($ic_fam);
 
         <?php foreach ($ic_evs as $ic_ev): $ic_map = $ic_map_of($ic_ev); ?>
         <div class="ic-place">
-          <p class="ic-place-title"><?= e($ic_ev['title']) ?><?= $ic_ev['time'] !== '' ? ' · ' . e($ic_ev['time']) : '' ?></p>
+          <?php $ic_t = $ic_ev_time($ic_ev['time']); ?>
+          <p class="ic-place-title"><?= e($ic_ev['title']) ?><?= $ic_t !== '' ? ' · ' . e($ic_t) : '' ?></p>
           <?php if ($ic_ev['place'] !== ''): ?><p class="ic-place-name"><?= e($ic_ev['place']) ?></p><?php endif; ?>
-          <?php if ($ic_ev['address'] !== ''): ?><p class="ic-place-addr"><?= e($ic_ev['address']) ?></p><?php endif; ?>
+          <?php if ($ic_ev['address'] !== '' && !$ic_cg): ?><p class="ic-place-addr"><?= e($ic_ev['address']) ?></p><?php endif; ?>
           <?php if ($ic_map !== ''): ?><a class="ic-link" href="<?= e($ic_map) ?>" target="_blank" rel="noopener noreferrer"><?= e(__('Chỉ đường')) ?> ↗</a><?php endif; ?>
         </div>
         <?php endforeach; ?>
@@ -132,7 +145,7 @@ $ic_fam = array_reverse($ic_fam);
           <p class="ic-q"><?= e($v['ask']) ?></p>
           <div class="ic-choices">
             <button type="button" class="ic-btn ic-btn-yes" data-ic-attend="yes"<?= $card_preview ? ' disabled' : '' ?>><?= e(__('Sẽ tham dự')) ?></button>
-            <button type="button" class="ic-btn ic-btn-no" data-ic-attend="no"<?= $card_preview ? ' disabled' : '' ?>><?= e(__('Không thể đến')) ?></button>
+            <button type="button" class="ic-btn ic-btn-no" data-ic-attend="no"<?= $card_preview ? ' disabled' : '' ?>><?= e(__('Online')) ?></button>
           </div>
           <?php if ($card_preview): ?><p class="ic-note"><?= e(__('Khách sẽ trả lời tại đây. Chủ nhà ghi nhận thay ở trang Khách mời.')) ?></p><?php endif; ?>
         </div>
@@ -169,7 +182,7 @@ $ic_fam = array_reverse($ic_fam);
       </div>
       <?php endif; ?>
 
-      <button type="button" class="ic-enter" data-ic-close><?= e(__('Xem trang cưới')) ?> <span aria-hidden="true">→</span></button>
+      <button type="button" class="ic-enter" data-ic-close><?= e($ic_cg ? __('Xem thiệp cưới') : __('Xem trang cưới')) ?> <span aria-hidden="true">→</span></button>
       </div>
       <?php $ic_part('end'); ?>
     </article>

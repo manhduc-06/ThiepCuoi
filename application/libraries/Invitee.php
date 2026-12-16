@@ -40,7 +40,7 @@ return array(
 'form_no' => __('Tiếc quá! Gửi đôi lời chúc nhé?'),
 'count' => __('Tổng số người sẽ đến'),
 'done_yes' => __('Đã xác nhận tham dự ♡'),
-'done_no' => __('Đã báo không thể đến'),
+'done_no' => __('Sẽ dự online ♡'),
 'thanks_yes' => __('Cảm ơn đã báo tin! Hẹn gặp tại tiệc cưới ♡'),
 'thanks_no' => __('Cảm ơn đã báo tin. Hẹn gặp dịp khác nhé!'),
 'msg_label' => __('Lời chúc gửi cô dâu chú rể'),
@@ -65,7 +65,7 @@ return array(
 'form_no' => 'Tiếc quá! ' . $You . ' có lời nhắn gì cho ' . $we . ' không' . $a . '?',
 'count' => 'Số người đến (kể cả ' . $you . ')',
 'done_yes' => $You . ' sẽ tham dự ♡',
-'done_no' => $You . ' đã báo không thể đến',
+'done_no' => $You . ' sẽ dự online ♡',
 'thanks_yes' => 'Cảm ơn ' . $you . '! ' . mb_strtoupper(mb_substr($we, 0, 1)) . mb_substr($we, 1)
 . ' rất vui được đón ' . $you . $a . ' ♡',
 'thanks_no' => 'Cảm ơn ' . $you . ' đã báo cho ' . $we . $a . '. Hẹn gặp ' . $you . ' dịp khác' . ($polite ? ' ạ.' : ' nhé!'),

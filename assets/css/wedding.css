@@ -260,6 +260,9 @@ body:not(.is-draft) .info:empty { display: none; }
 .rsvp-choice input:checked + span { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, #fff); color: var(--ink); }
 .rsvp-choice input:focus-visible + span { outline: 2px solid var(--accent); }
 .rsvp-done { text-align: center; }
+/* Đã trả lời (trong thẻ xác nhận): một dòng ngắn ở mọi giao diện. */
+.wd .rsvp-status { margin: 0; text-align: center; font: 400 .95rem/1.4 var(--f-ui); color: var(--muted); }
+.wd .rsvp-status b { font: inherit; font-weight: 600; color: var(--accent); }
 .rsvp-card .field-hint { display: block; margin-top: 4px; line-height: 1.4; }
 /* Lỗi của 1 ô (R3-04: SĐT chưa đúng) — đỏ đậm đủ tương phản trên nền trắng của thẻ ở mọi giao diện. */
 .wd .field-err { display: block; margin-top: 4px; color: #b3261e; font: 600 .95rem/1.4 var(--f-ui); }

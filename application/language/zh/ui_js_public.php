@@ -38,6 +38,7 @@ return array(
 	'Chưa gửi được, bạn thử lại sau ít phút nhé.' => '暂时无法发送，请几分钟后再试。',
 	'Cảm ơn bạn!' => '谢谢您！',
 	'Số người: {n}.' => '人数：{n}。',
+	'{n} người' => '{n} 人',
 	'Muốn đổi câu trả lời? Chọn lại bên dưới.' => '想修改回复？请在下方重新选择。',
 	'Thiệp dành cho tối đa {n} người.' => '此请柬最多 {n} 人。',
 	'Gửi xác nhận tham dự' => '确认出席',

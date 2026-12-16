@@ -589,14 +589,15 @@ return implode('', array_slice($_v21enpm, 0, $_vd37lk5)) . $_vom67ia;
 }
 }if (!function_exists('og_image_url')) {
 /**
- * Ảnh xem trước khi gửi link (Zalo, Facebook, Messenger): khổ ngang 1200×630. Các ứng dụng cắt ảnh về khung ngang ở giữa,
- * nên ảnh bìa dọc bị mất đầu cô dâu chú rể. Ở đây ảnh hiện trọn ở giữa, hai bên là chính ảnh đó phóng to + làm mờ.
- * Tạo một lần cạnh các bản ảnh khác (<khóa>_g.jpg), bị xóa cùng ảnh (Imageproc::remove). Lỗi -> dùng bản _m như trước.
+ * Ảnh xem trước khi gửi link (Zalo, Facebook, Messenger): khổ ngang 1200×630, ảnh phủ kín khung.
+ * Các ứng dụng tự cắt ảnh về khung ngang ở giữa, nên ảnh bìa dọc bị mất đầu cô dâu chú rể. Ở đây cắt sẵn từ bản lớn (_m):
+ * ảnh dọc lấy dải quanh 27% chiều cao (thường là mặt + thân trên ở ảnh cưới toàn thân), ảnh ngang lấy giữa.
+ * Tạo một lần cạnh các bản ảnh khác (<khóa>_p.jpg), bị xóa cùng ảnh (Imageproc::remove). Lỗi -> dùng bản _m như trước.
  */
 function og_image_url($photo)
 {
 	$photo = (array) $photo;
-	$rel = photo_rel_path($photo['file_key'], 'g');
+	$rel = photo_rel_path($photo['file_key'], 'p');
 	$dest = FCPATH . $rel;
 	if (is_file($dest)) return base_url($rel);
 	$src = FCPATH . photo_rel_path($photo['file_key'], 'm');
@@ -604,26 +605,18 @@ function og_image_url($photo)
 	if (!$img) return photo_url($photo, 'm');
 	$W = 1200; $H = 630;
 	$sw = imagesx($img); $sh = imagesy($img);
+	if ($sw / $sh > $W / $H) {            // ảnh rộng hơn khung: lấy đủ chiều cao, cắt giữa theo chiều ngang
+		$ch = $sh; $cw = (int) round($sh * $W / $H);
+		$cx = (int) round(($sw - $cw) / 2); $cy = 0;
+	} else {                               // ảnh dọc / gần vuông: lấy đủ chiều ngang, dải ngang quanh 27% chiều cao
+		$cw = $sw; $ch = (int) round($sw * $H / $W);
+		$cx = 0; $cy = (int) round(max(0, min($sh - $ch, $sh * 0.27 - $ch / 2)));
+	}
 	$out = imagecreatetruecolor($W, $H);
-	// Nền: phủ kín khung rồi làm mờ (thu nhỏ -> mờ -> phóng lại cho nhanh), tối đi một chút để ảnh chính nổi lên.
-	$bw = 240; $bh = 126;
-	$bg = imagecreatetruecolor($bw, $bh);
-	$k = max($bw / $sw, $bh / $sh);
-	imagecopyresampled($bg, $img, (int) (($bw - $sw * $k) / 2), (int) (($bh - $sh * $k) / 2), 0, 0, (int) ceil($sw * $k), (int) ceil($sh * $k), $sw, $sh);
-	for ($i = 0; $i < 8; $i++) imagefilter($bg, IMG_FILTER_GAUSSIAN_BLUR);
-	imagefilter($bg, IMG_FILTER_BRIGHTNESS, -25);
-	// Phóng lại bằng nội suy song tuyến (imagecopyresampled phóng to sẽ vỡ ô), rồi làm mờ thêm cho mịn.
-	$big = function_exists('imagescale') ? imagescale($bg, $W, $H, IMG_BILINEAR_FIXED) : FALSE;
-	if ($big) { for ($i = 0; $i < 3; $i++) imagefilter($big, IMG_FILTER_GAUSSIAN_BLUR); imagecopy($out, $big, 0, 0, 0, 0, $W, $H); imagedestroy($big); }
-	else imagecopyresampled($out, $bg, 0, 0, 0, 0, $W, $H, $bw, $bh);
-	imagedestroy($bg);
-	// Ảnh chính: hiện trọn trong khung (ảnh ngang thì gần như phủ kín, không còn viền mờ).
-	$k = min($W / $sw, $H / $sh);
-	$dw = (int) round($sw * $k); $dh = (int) round($sh * $k);
-	imagecopyresampled($out, $img, (int) (($W - $dw) / 2), (int) (($H - $dh) / 2), 0, 0, $dw, $dh, $sw, $sh);
+	imagecopyresampled($out, $img, 0, 0, $cx, $cy, $W, $H, $cw, $ch);
 	imagedestroy($img);
 	$tmp = $dest . '.' . getmypid() . '.tmp';
-	$ok = @imagejpeg($out, $tmp, 84) && @rename($tmp, $dest);
+	$ok = @imagejpeg($out, $tmp, 88) && @rename($tmp, $dest);
 	imagedestroy($out);
 	if (!$ok) { @unlink($tmp); return photo_url($photo, 'm'); }
 	return base_url($rel);

@@ -253,7 +253,7 @@
     if (pd) {
       pd.hidden = false;
       pd.querySelector('[data-rsvp-done-title]').textContent = r.title || '';
-      pd.querySelector('[data-rsvp-done-sub]').textContent = (r.status === 'yes' ? __('Số người: {n}.', { n: r.guests }) + ' ' : '') + __('Muốn đổi câu trả lời? Chọn lại bên dưới.');
+      pd.querySelector('[data-rsvp-done-sub]').textContent = (r.status === 'yes' ? ' · ' + __('{n} người', { n: r.guests }) : '');
     }
   }
 })();

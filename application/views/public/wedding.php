@@ -501,20 +501,18 @@ return ($theme === 'catgiay' && $i === 0) || ($theme === 'songhy' && $i % 6 === 
   <?php $slot = 'rsvp'; foreach ($pro_parts as $pf) include $pf; ?>
   <div class="sec-head"><?= ed_text($c, 'c.rsvp_title', 'h2') ?><div class="divider"><span>♥</span></div></div>
   <?php $answered = $rsvp_inv && $rsvp_inv['status'] !== 'pending'; ?>
-  <div class="paper rsvp-done" data-rsvp-done<?= $answered ? '' : ' hidden' ?>>
-    <b data-rsvp-done-title><?= $answered ? e($rsvp_inv['status'] === 'yes' ? $v['done_yes'] : $v['done_no']) : '' ?></b>
-    <p class="muted" data-rsvp-done-sub><?= $answered && $rsvp_inv['status'] === 'yes' ? e(__('Số người: {n}.', array('n' => (int) $rsvp_inv['guests']))) . ' ' : '' ?><?= e(__('Muốn đổi câu trả lời? Chọn lại bên dưới.')) ?></p>
-  </div>
   <form class="paper rsvp-card" method="post" action="<?= base_url('xac-nhan') ?>" data-rsvp-form data-ajax-form novalidate>
     <?= csrf_field() ?>
     <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <?= ed_text($c, 'c.rsvp_text', 'p', 'center lead') ?>
+    <?php if (!$invite): ?><?= ed_text($c, 'c.rsvp_text', 'p', 'center lead') ?><?php endif; // thiệp riêng: dòng "Lời mời dành cho …" đã đủ ?>
     <?php if ($invite): ?>
       <input type="hidden" name="code" value="<?= e($invite['code']) ?>">
       <p class="rsvp-invitee"><?= e(__('Lời mời dành cho')) ?> <b><?= e($invite['name']) ?></b></p>
     <?php else: ?>
       <label><?= e(__('Tên của bạn')) ?><input name="name" maxlength="80" required autocomplete="name" value="<?= e($rsvp_prev ? (string) $rsvp_prev['name'] : '') ?>"></label>
     <?php endif; ?>
+    <?php // Đã trả lời: một dòng ngắn trong thẻ (trước là một ô riêng phía trên + câu hướng dẫn dài). ?>
+    <p class="rsvp-status" data-rsvp-done role="status"<?= $answered ? '' : ' hidden' ?>><b data-rsvp-done-title><?= $answered ? e($rsvp_inv['status'] === 'yes' ? $v['done_yes'] : $v['done_no']) : '' ?></b><span data-rsvp-done-sub><?= $answered && $rsvp_inv['status'] === 'yes' ? ' · ' . e(__('{n} người', array('n' => (int) $rsvp_inv['guests']))) : '' ?></span></p>
     <div class="rsvp-choice" role="radiogroup" aria-label="<?= e(__('Có tham dự không?')) ?>">
       <label><input type="radio" name="attend" value="yes" required <?= $rsvp_inv && $rsvp_inv['status'] === 'yes' ? 'checked' : '' ?>><span>✓ <?= e(__('Sẽ tham dự')) ?></span></label>
       <label><input type="radio" name="attend" value="no" <?= $rsvp_inv && $rsvp_inv['status'] === 'no' ? 'checked' : '' ?>><span>♡ <?= e(__('Online')) ?></span></label>
@@ -524,9 +522,7 @@ return ($theme === 'catgiay' && $i === 0) || ($theme === 'songhy' && $i % 6 === 
       <?php if ($g_max > 1): ?>
       <label><?= e($v['count']) ?><input type="number" name="guests" min="1" max="<?= $g_max ?>" inputmode="numeric" value="<?= $rsvp_inv && $rsvp_inv['guests'] ? min($g_max, (int) $rsvp_inv['guests']) : 1 ?>"></label>
       <?php else: ?><input type="hidden" name="guests" value="1"><?php endif; ?>
-      <label><?= e(__('Số điện thoại')) ?><input name="phone" inputmode="tel" maxlength="20" autocomplete="tel" aria-describedby="rsvp-phone-hint">
-        <?php  ?>
-        <?php if ($rsvp_inv && $rsvp_inv['status'] !== 'pending'): ?><small class="field-hint" id="rsvp-phone-hint"><?= e(__('Để trống nếu không đổi')) ?></small><?php endif; ?></label>
+      <label><?= e(__('Số điện thoại')) ?><input name="phone" inputmode="tel" maxlength="20" autocomplete="tel"></label>
     </div>
     <label><?= e(__('Lời chúc gửi cô dâu chú rể')) ?><textarea name="message" rows="3" maxlength="1000"><?= e($rsvp_inv ? (string) $rsvp_inv['message'] : '') ?></textarea></label>
     <p class="err" data-form-err role="alert" hidden></p>

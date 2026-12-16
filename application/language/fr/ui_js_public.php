@@ -38,6 +38,7 @@ return array(
 	'Chưa gửi được, bạn thử lại sau ít phút nhé.' => 'Envoi impossible pour le moment — veuillez réessayer dans quelques minutes.',
 	'Cảm ơn bạn!' => 'Merci !',
 	'Số người: {n}.' => 'Nombre de personnes : {n}.',
+	'{n} người' => '{n} personnes',
 	'Muốn đổi câu trả lời? Chọn lại bên dưới.' => 'Vous souhaitez modifier votre réponse ? Choisissez à nouveau ci-dessous.',
 	'Thiệp dành cho tối đa {n} người.' => 'Cette invitation est valable pour {n} personnes au maximum.',
 	'Gửi xác nhận tham dự' => 'Confirmer ma présence',
