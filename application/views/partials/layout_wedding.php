@@ -9,7 +9,8 @@ $this->load->helper('edit'); ?>
 <meta name="robots" content="noindex, nofollow">
 <title><?= e(__($title)) ?></title>
 <meta property="og:title" content="<?= e(__($title)) ?>">
-<?php if (!empty($img['img.hero_main'])): ?><meta property="og:image" content="<?= photo_url($img['img.hero_main'], 'm') ?>">
+<?php if (!empty($img['img.hero_main'])): ?><meta property="og:image" content="<?= og_image_url($img['img.hero_main']) ?>">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <?php 
 if (empty($invite_card)): list($p_x, $p_y, $p_z) = $this->content_model->image_pos('img.hero_main'); ?>
 <link rel="preload" as="image" imagesrcset="<?= e(photo_srcset($img['img.hero_main'], 'm')) ?>" imagesizes="<?= e(ed_img_sizes('img.hero_main', $p_z, $theme)) ?>" fetchpriority="high">

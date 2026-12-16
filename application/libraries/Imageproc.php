@@ -217,7 +217,7 @@ $img = NULL;
 }
 public function remove($dir, $file_key, $ext)
 {
-foreach (array($file_key . '_o.' . $ext, $file_key . '_m.jpg', $file_key . '_s.jpg', $file_key . '_t.jpg') as $f) {
+foreach (array($file_key . '_o.' . $ext, $file_key . '_m.jpg', $file_key . '_s.jpg', $file_key . '_t.jpg', $file_key . '_g.jpg') as $f) {
 if (is_file($dir . '/' . $f)) {
 @unlink($dir . '/' . $f);
 }

@@ -23,7 +23,7 @@
 
   // Nhạc nền: assets/js/music.js (dùng chung cho trang cưới, album, gửi ảnh).
 
-  // Thêm vào lịch: tạo file .ics ngay trên máy khách (không phụ thuộc dịch vụ ngoài). Giờ đã tính sẵn ở máy chủ
+  // Thêm vào lịch (thiết bị Apple): tạo file .ics ngay trên máy khách. Giờ đã tính sẵn ở máy chủ
   // theo UTC (…Z) nên lịch nào cũng hiểu đúng; sự kiện không rõ giờ thành sự kiện cả ngày.
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-ics]');
@@ -32,6 +32,35 @@
     var esc = function (s) { return String(s || '').replace(/([,;\\])/g, '\\$1').replace(/\n/g, '\\n'); };
     var allday = g('allday') === '1';
     var start = g('start') || b.getAttribute('data-ics');
+    // Chỉ iPhone/iPad/Mac (trình duyệt thật) mới mở file .ics thành "Thêm sự kiện" của ứng dụng Lịch. Android, Windows,
+    // trình duyệt trong Zalo/Facebook chỉ tải file về -> mở Google Calendar với sự kiện điền sẵn, khách bấm Lưu.
+    var ua = navigator.userAgent;
+    var apple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && (navigator.maxTouchPoints > 1 || /Safari/.test(ua) && !/Chrome|Chromium|Edg|Firefox/.test(ua)));
+    var inApp = /Zalo|FBAN|FBAV|FB_IAB|Instagram|Line\/|TikTok|musical_ly/i.test(ua);
+    if (!apple || inApp) {
+      var end = g('end');
+      if (!end) {   // máy chủ thường gửi sẵn giờ kết thúc; thiếu thì: cả ngày -> +1 ngày, có giờ -> +4 giờ
+        var d = allday ? new Date(Date.UTC(+start.slice(0, 4), +start.slice(4, 6) - 1, +start.slice(6, 8) + 1))
+          : new Date(Date.UTC(+start.slice(0, 4), +start.slice(4, 6) - 1, +start.slice(6, 8), +start.slice(9, 11) + 4, +start.slice(11, 13)));
+        end = d.toISOString().replace(/[-:]/g, '').slice(0, allday ? 8 : 15) + (allday ? '' : 'Z');
+      }
+      var q = new URLSearchParams({ action: 'TEMPLATE', text: g('title'), dates: start + '/' + end,
+        location: g('location'), details: location.origin + location.pathname });
+      var gcal = 'https://calendar.google.com/calendar/render?' + q.toString();
+      if (/Android/i.test(ua)) {
+        // Android: mở thẳng ứng dụng Lịch trong máy (Samsung, Google…) với sự kiện điền sẵn — không cần đăng nhập Google.
+        // Trình duyệt không cho mở ứng dụng thì tự chuyển sang Google Calendar trên web.
+        var ms = function (t) { return Date.UTC(+t.slice(0, 4), +t.slice(4, 6) - 1, +t.slice(6, 8), +t.slice(9, 11) || 0, +t.slice(11, 13) || 0); };
+        var x = function (k, v) { return k + '=' + encodeURIComponent(v) + ';'; };
+        location.href = 'intent:#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.dir/event;'
+          + x('S.title', g('title')) + x('S.eventLocation', g('location')) + x('S.description', location.origin + location.pathname)
+          + 'l.beginTime=' + ms(start) + ';l.endTime=' + ms(end) + ';' + (allday ? 'B.allDay=true;' : '')
+          + x('S.browser_fallback_url', gcal) + 'end';
+        return;
+      }
+      window.open(gcal, '_blank', 'noopener');
+      return;
+    }
     var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//AnhCuoi//VI', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
       'UID:' + (g('uid') || start + '@anhcuoi'), 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z',
       (allday ? 'DTSTART;VALUE=DATE:' : 'DTSTART:') + start,
