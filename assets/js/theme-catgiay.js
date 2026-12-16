@@ -3,7 +3,8 @@
    Màn cao hơn màn hình thì cuộn bình thường bên trong.
    Tự lật như xem phim: khách để yên vài giây thì màn dài tự trôi xuống hết rồi sang màn kế; chạm / cuộn / gõ phím / rê chuột là dừng,
    để yên lại thì chạy tiếp. Tới màn cuối thì thôi. Nút ở giữa thanh dưới đáy để tạm dừng / chạy lại (nhớ trong phiên xem).
-   Không tự lật khi: bìa "Mở thiệp" / thiệp mời riêng / menu đang mở, đang gõ hoặc đã gõ dở trong form, người dùng bật "giảm chuyển động".
+   Màn 1 là bìa (không có bìa đỏ riêng): đứng yên tới khi khách bấm "Mở thiệp" — cú chạm đó cũng bật nhạc (music.js).
+   Không tự lật khi: thiệp mời riêng / menu đang mở, đang gõ hoặc đã gõ dở trong form, người dùng bật "giảm chuyển động".
    Không chạy khi đang sửa (trang soạn cần cuộn liền mạch);
    không có JS thì trang vẫn cuộn dọc như mọi giao diện khác. */
 (function () {
@@ -47,7 +48,7 @@
   var btnPrev = bar.children[0], btnAuto = bar.children[1], count = btnAuto.lastElementChild, btnNext = bar.children[2];
   body.appendChild(bar);
 
-  var cur = -1, lockUntil = 0, navBar = $('[data-nav]');
+  var opened = false, cur = -1, lockUntil = 0, navBar = $('[data-nav]');
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var arm = function () {};                       // gán thật ở phần "Tự lật" bên dưới
   var edges = function () {}, edgeTop = 0, edgeBottom = 0;   // gán thật ở phần lăn chuột bên dưới
@@ -56,6 +57,7 @@
     var i = cur, first = i === 0, last = i === pages.length - 1;
     btnPrev.hidden = first;
     if (!first) btnPrev.lastElementChild.textContent = pages[i - 1].label;
+    bar.classList.toggle('cg-first', first);   // màn 1 = bìa: nút "Mở thiệp" nổi bật
     btnNext.firstElementChild.textContent = first ? t('Mở thiệp') : (last ? t('Về đầu thiệp') : pages[i + 1].label);
     count.textContent = (i + 1) + ' / ' + pages.length;
   };
@@ -93,6 +95,7 @@
     if (!reduced && cur !== -1) p.el.classList.add(dir < 0 ? 'cg-back' : 'cg-fwd');
     if (cur !== -1) { var hint = $('[data-music-hint]'); if (hint) hint.hidden = true; }   // như khi cuộn: khách đã tương tác -> tắt gợi ý nhạc
     cur = i;
+    if (i > 0) opened = true;
     root.classList.toggle('cg-dark', p.el.matches('.quote'));   // ảnh nền tối -> logo + ☰ màu kem
     labels();
     if (p.part === 'b') clampWishes();
@@ -278,7 +281,7 @@
   arm = function (ms) {
     clearTimeout(timer);
     bar.classList.remove('cg-run');
-    if (paused || cur === pages.length - 1) return;
+    if (paused || cur === pages.length - 1 || (cur === 0 && !opened)) return;   // bìa: chờ khách bấm "Mở thiệp"
     ms = ms || (pages[cur].el.matches('#rsvp, #loi-chuc, #mung-cuoi') ? DWELL_FORM : DWELL);
     bar.style.setProperty('--cg-dwell', ms + 'ms');
     void bar.offsetWidth;                         // vạch đếm chạy lại từ đầu

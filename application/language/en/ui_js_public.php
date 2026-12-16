@@ -32,7 +32,7 @@ return array(
 	'Bản đồ' => 'Map',
 	'Hãy nhập tên nhé.' => 'Please enter your name.',
 	'Hãy viết đôi lời chúc nhé.' => 'Please write a few words.',
-	'Hãy chọn "Sẽ tham dự" hoặc "Không thể tham dự".' => 'Please choose "Joyfully accept" or "Regretfully decline".',
+	'Hãy chọn "Sẽ tham dự" hoặc "Online".' => 'Please choose "Joyfully accept" or "Online".',
 	'Tối đa {n} người.' => 'Up to {n} guests.',
 	'Ô này chưa đúng.' => 'Please check this field.',
 	'Chưa gửi được, bạn thử lại sau ít phút nhé.' => 'Couldn\'t send just yet — please try again in a few minutes.',

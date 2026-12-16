@@ -32,7 +32,7 @@ return array(
 	'Bản đồ' => 'Carte',
 	'Hãy nhập tên nhé.' => 'Veuillez indiquer votre nom.',
 	'Hãy viết đôi lời chúc nhé.' => 'Veuillez écrire quelques mots.',
-	'Hãy chọn "Sẽ tham dự" hoặc "Không thể tham dự".' => 'Veuillez choisir « Avec plaisir » ou « Avec regret ».',
+	'Hãy chọn "Sẽ tham dự" hoặc "Online".' => 'Veuillez choisir « Avec plaisir » ou « En ligne ».',
 	'Tối đa {n} người.' => '{n} personnes au maximum.',
 	'Ô này chưa đúng.' => 'Veuillez vérifier ce champ.',
 	'Chưa gửi được, bạn thử lại sau ít phút nhé.' => 'Envoi impossible pour le moment — veuillez réessayer dans quelques minutes.',

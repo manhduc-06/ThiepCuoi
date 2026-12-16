@@ -32,7 +32,7 @@ return array(
 	'Bản đồ' => '地图',
 	'Hãy nhập tên nhé.' => '请填写姓名。',
 	'Hãy viết đôi lời chúc nhé.' => '请写几句祝福。',
-	'Hãy chọn "Sẽ tham dự" hoặc "Không thể tham dự".' => '请选择"欣然赴约"或"遗憾缺席"。',
+	'Hãy chọn "Sẽ tham dự" hoặc "Online".' => '请选择"欣然赴约"或"线上祝福"。',
 	'Tối đa {n} người.' => '最多 {n} 人。',
 	'Ô này chưa đúng.' => '请检查此项。',
 	'Chưa gửi được, bạn thử lại sau ít phút nhé.' => '暂时无法发送，请几分钟后再试。',

@@ -283,7 +283,7 @@ $pro_parts[] = $pf;
 </div>
 <?php endif; ?>
 <?php 
-if ($music && !$draft && $settings['music_autoplay'] === '1' && empty($invite_card)): ?>
+if ($music && !$draft && $settings['music_autoplay'] === '1' && empty($invite_card) && $theme !== 'catgiay'):   // Cắt giấy: màn 1 của thiệp là bìa, không thêm bìa riêng ?>
 <div class="wd-cover" data-cover hidden>
   <div class="wd-cover-in">
     <p class="wd-cover-mono"><span><?= e($m1) ?></span><i>♡</i><span><?= e($m2) ?></span></p>
@@ -458,7 +458,7 @@ if ($music && !$draft && $settings['music_autoplay'] === '1' && empty($invite_ca
 $can_dl = album_download_allowed() || $is_admin;
 
 $big_tile = function ($i) use ($theme) {
-return ($theme === 'songhy' && $i % 6 === 0) || ($theme === 'tapchi' && ($i % 9 === 0 || $i % 9 === 8));
+return ($theme === 'catgiay' && $i === 0) || ($theme === 'songhy' && $i % 6 === 0) || ($theme === 'tapchi' && ($i % 9 === 0 || $i % 9 === 8));
 }; ?>
   <div class="wd-gallery" data-gallery data-home-gallery data-album-id="<?= (int) $home_album['id'] ?>">
     <?php foreach ($gallery as $gi => $p): $g_alt = __('Ảnh cưới {i}/{n}', array('i' => $gi + 1, 'n' => $gallery_total)) . (trim((string) $p['caption']) !== '' ? ': ' . trim($p['caption']) : ''); ?>
@@ -517,7 +517,7 @@ return ($theme === 'songhy' && $i % 6 === 0) || ($theme === 'tapchi' && ($i % 9 
     <?php endif; ?>
     <div class="rsvp-choice" role="radiogroup" aria-label="<?= e(__('Có tham dự không?')) ?>">
       <label><input type="radio" name="attend" value="yes" required <?= $rsvp_inv && $rsvp_inv['status'] === 'yes' ? 'checked' : '' ?>><span>✓ <?= e(__('Sẽ tham dự')) ?></span></label>
-      <label><input type="radio" name="attend" value="no" <?= $rsvp_inv && $rsvp_inv['status'] === 'no' ? 'checked' : '' ?>><span>✕ <?= e(__('Không thể tham dự')) ?></span></label>
+      <label><input type="radio" name="attend" value="no" <?= $rsvp_inv && $rsvp_inv['status'] === 'no' ? 'checked' : '' ?>><span>♡ <?= e(__('Online')) ?></span></label>
     </div>
     <?php $g_max = $rsvp_inv && !empty($rsvp_inv['max_guests']) ? max(1, min(20, (int) $rsvp_inv['max_guests'])) : 20; ?>
     <div class="row2" data-rsvp-yes>

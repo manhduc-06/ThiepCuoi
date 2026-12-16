@@ -78,7 +78,7 @@
     if (name && !name.value.trim()) return [name, __('Hãy nhập tên nhé.')];
     if (f.hasAttribute('data-wish-form') && !msg.value.trim()) return [msg, __('Hãy viết đôi lời chúc nhé.')];
     if (f.hasAttribute('data-rsvp-form')) {
-      if (!f.querySelector('input[name="attend"]:checked')) return [f.querySelector('input[name="attend"]'), __('Hãy chọn "Sẽ tham dự" hoặc "Không thể tham dự".')];
+      if (!f.querySelector('input[name="attend"]:checked')) return [f.querySelector('input[name="attend"]'), __('Hãy chọn "Sẽ tham dự" hoặc "Online".')];
       if (guests && guests.type === 'number') {
         var max = parseInt(guests.max, 10) || 20, n = parseInt(guests.value, 10);
         if (isNaN(n) || n < 1) guests.value = 1;

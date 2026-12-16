@@ -8,7 +8,7 @@
 .cg-hero, .cg-invite, .cg-walk, .cg-door, .cg-gate, .cg-bow, .cg-sched { display: none; }
 
 [data-theme="catgiay"] {
-  --accent: #861726; --accent-2: #a3202f; --cg-deep: #5e121c; --cg-gold: #d9b877; --soft: #efe0d2; --line: #d8bfae;
+  --accent: #861726; --accent-2: #a3202f; --cg-deep: #7a2330; --cg-gold: #d9b877; --soft: #efe0d2; --line: #d8bfae;
   --ink: #5a1a22; --muted: #8a5f5a; --page: #f4eadd; --paper: #fbf5ec; --bg: #f4eadd;
   --nav-bg: transparent; --nav-ink: #861726; --name-style: normal; --name-size: clamp(2.5rem, 11.5vw, 3.4rem);
   --f-head: "Noto Serif Display", "Cormorant Garamond", Georgia, serif; --f-name: "Noto Serif Display", "Cormorant Garamond", Georgia, serif;
@@ -19,7 +19,7 @@
   background: var(--cg-deep);
 }
 [data-theme="catgiay"] body.wd { max-width: 500px; margin: 0 auto; min-height: 100vh; position: relative; background: var(--cg-grain), var(--page); color: var(--ink);
-  font: 400 1.06rem/1.6 var(--f-body); box-shadow: 0 0 60px rgba(0, 0, 0, .35); }
+  font: 400 1.06rem/1.6 var(--f-body); box-shadow: 0 0 50px rgba(60, 10, 18, .3); }
 [data-theme="catgiay"] .wd h2 { font: 400 clamp(1.9rem, 8.4vw, 2.3rem)/1.2 var(--f-head); color: var(--accent); letter-spacing: 0; }
 [data-theme="catgiay"] .sec-head { margin-bottom: 30px; }
 [data-theme="catgiay"] .divider { border: 0; width: 140px; height: 14px; margin: 10px auto 0; background: var(--accent-2);
@@ -49,16 +49,6 @@
 [data-theme="catgiay"] .wd-nav.open { background: rgba(244, 234, 221, .98); box-shadow: 0 10px 24px rgba(94, 18, 28, .16); }
 [data-theme="catgiay"] .wd-nav.open :is(.wd-nav-l, .wd-nav-r) { display: flex; flex-direction: column; gap: 0; grid-column: 1 / -1; padding: 0 4px; }
 [data-theme="catgiay"] .wd-nav.open a:not(.wd-mono) { display: flex; align-items: center; min-height: 44px; padding: 0 6px; font-size: 1.05rem; border-top: 1px solid var(--line); }
-
-/* ── Màn "Mở thiệp": bìa đỏ đô, chữ 囍 nhũ vàng, viền chỉ ── */
-[data-theme="catgiay"] .wd-cover { background: var(--cg-grain), radial-gradient(120% 80% at 50% 30%, #97202f, #6a141f 70%); color: #fbf1e4; }
-[data-theme="catgiay"] .wd-cover::before { content: ""; position: absolute; inset: 14px; border: 1px solid rgba(217, 184, 119, .55); pointer-events: none; }
-[data-theme="catgiay"] .wd-cover-mono { width: 124px; height: 124px; border: 0; border-radius: 0; margin: 0 0 22px; font-size: 0; background: linear-gradient(160deg, #f1d9a2, #c9a25c);
-  -webkit-mask: var(--cg-hy) center / contain no-repeat; mask: var(--cg-hy) center / contain no-repeat; }
-[data-theme="catgiay"] .wd-cover-eyebrow, [data-theme="catgiay"] .wd-cover-date { color: var(--cg-gold); font-weight: 400; }
-[data-theme="catgiay"] .wd-cover-names { font-weight: 400; }
-[data-theme="catgiay"] .wd-cover-names i { display: none; }
-[data-theme="catgiay"] .wd-cover-btn { background: #f6ecdf; color: var(--accent); border-radius: 3px; font-weight: 400; letter-spacing: .2em; text-transform: uppercase; box-shadow: 0 10px 28px rgba(0, 0, 0, .3); }
 
 /* ── Đầu trang ── */
 [data-theme="catgiay"] .intro { display: grid; grid-template-columns: minmax(0, 1fr); padding: 0; background: none; }
@@ -407,9 +397,23 @@ html[data-theme="catgiay"] body.wd .countdown b { font: 400 2rem/1.1 var(--f-hea
   html.cg-paged .cg-pager button i { flex: none; font-style: normal; }
   html.cg-paged .cg-pager-next { justify-self: end; color: var(--accent) !important; }
   html.cg-paged .cg-pager-next span { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+  /* Màn 1 là bìa: "Mở thiệp ♫" thành nút đỏ, chiếm cả thanh (ẩn số trang). */
+  html.cg-paged .cg-pager.cg-first { grid-template-columns: minmax(0, 1fr); }
+  html.cg-paged .cg-pager.cg-first :is(.cg-pager-prev, .cg-pager-n) { display: none; }
+  html.cg-paged .cg-pager.cg-first .cg-pager-next { justify-self: center; justify-content: center; gap: 10px; min-width: 200px; min-height: 42px; padding: 0 26px;
+    border-radius: 3px; background: var(--accent); color: #fbf1e4 !important; font: 400 .95rem var(--f-ui); letter-spacing: .2em; text-transform: uppercase;
+    box-shadow: 0 8px 20px -10px rgba(94, 18, 28, .8); animation: cg-open-pulse 2.4s ease-in-out 1.5s infinite; }
+  html.cg-paged .cg-pager.cg-first .cg-pager-next span { text-decoration: none; }
+  html.cg-paged .cg-pager.cg-first .cg-pager-next i { font-size: 0; }
+  html.cg-paged .cg-pager.cg-first .cg-pager-next i::before { content: "♫"; font-size: 1rem; }
+  @keyframes cg-open-pulse { 0%, 100% { transform: none; } 50% { transform: scale(1.04); } }
+  @media (prefers-reduced-motion: reduce) { html.cg-paged .cg-pager.cg-first .cg-pager-next { animation: none; } }
   html.cg-paged .cg-pager button:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
   html.cg-paged .cg-pager .cg-pager-n { gap: 8px; padding: 0 8px; font: 400 .875rem var(--f-head); letter-spacing: .14em; color: var(--muted); white-space: nowrap; }
   /* Nút tạm dừng / chạy tự lật: 2 vạch = đang chạy (bấm để dừng), tam giác = đang dừng (bấm để chạy). */
+  /* Ẩn số trang "4 / 14" (vẫn đọc cho trình đọc màn hình), chỉ giữ nút tự lật / tạm dừng. */
+  html.cg-paged .cg-pager-n span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  html.cg-paged .cg-pager .cg-pager-n { min-width: 44px; justify-content: center; }
   html.cg-paged .cg-pager-n i { box-sizing: border-box; width: 8px; height: 10px; border-inline: 2.5px solid var(--accent-2); }
   html.cg-paged .cg-paused .cg-pager-n i { width: 0; height: 0; border-block: 5px solid transparent; border-left: 9px solid var(--accent-2); border-right: 0; }
   html.cg-paged .cg-pager-n:disabled i { display: none; }

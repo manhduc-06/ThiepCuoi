@@ -203,7 +203,7 @@ if ($_v5k66cg && $this->is_admin()) {
 return $_vwol8g7(__('Bạn đang xem trước với tư cách chủ nhà — câu trả lời không được ghi. Dùng nút Tham dự/Từ chối ở trang Khách mời để ghi nhận thay khách.'), 403);
 }
 if (!in_array($_vub5gtt, array('yes', 'no'), TRUE)) {
-return $_vwol8g7(__('Hãy chọn "Sẽ tham dự" hoặc "Không thể tham dự".'));
+return $_vwol8g7(__('Hãy chọn "Sẽ tham dự" hoặc "Online".'));
 }
 
 $_vo8pobg = trim((string) $this->input->post('phone'));
