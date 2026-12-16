@@ -63,31 +63,36 @@ return '<rect x="' . $x . '" y="' . $y . '" width="62" height="' . $h . '" fill=
 . '<rect x="' . $post . '" y="' . $y . '" width="8" height="' . $h . '" fill="' . $cg_dark . '"/>'
 . '<svg x="' . ($x + 11) . '" y="' . ($y + 26) . '" width="40" height="40" viewBox="0 0 60 60" color="' . $cg_red . '"><use href="#cg-lattice"/></svg>';
 };
-$cg_scene = function ($name) use ($cg_use, $cg_wall, $cg_dark, $cg_red, $cg_cream, $cg_shade) {
+// Chú rể cao hơn cô dâu một chút: phóng 8%, giữ nguyên chân và tâm ngang.
+$cg_groom = function ($x, $y, $w, $h, $cls = '', $flip = FALSE) use ($cg_use) {
+$h2 = round($h * 1.08); $w2 = round($w * 1.08);
+return $cg_use('cg-groom', $x - ($w2 - $w) / 2, $y + $h - $h2, $w2, $h2, $cls, $flip);
+};
+$cg_scene = function ($name) use ($cg_use, $cg_groom, $cg_wall, $cg_dark, $cg_red, $cg_cream, $cg_shade) {
 $o = '';
 if ($name === 'hero') {
 $o = '<svg class="cg-scene cg-scene-hero" viewBox="0 0 390 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true">'
 . '<g class="cg-house">' . $cg_wall(0, 104, 162, 'l') . $cg_use('cg-roof', -240, 0, 400, 130) . '</g>'
 . $cg_use('cg-stool', 16, 212, 64, 55, 'cg-st') . $cg_use('cg-stool', 312, 212, 64, 55, 'cg-st')
-. $cg_use('cg-bride', 84, 60, 116, 208, 'cg-b') . $cg_use('cg-groom', 198, 56, 94, 212, 'cg-g')
+. $cg_use('cg-bride', 84, 60, 116, 208, 'cg-b') . $cg_groom(198, 56, 94, 212, 'cg-g')
 . '<path d="M20 264H370L390 300H0Z" fill="' . $cg_cream . '"/><path d="M20 264H370" stroke="' . $cg_shade . '" stroke-width="1.5"/>'
 . '<path d="M42 282H348M42 277v10M348 277v10" stroke="' . $cg_shade . '" stroke-width="1.2" fill="none"/></svg>';
 } elseif ($name === 'walk') {
 $o = '<svg class="cg-scene cg-scene-walk" viewBox="0 0 390 250" preserveAspectRatio="xMidYMax meet" aria-hidden="true">'
 . '<g class="cg-house">' . $cg_wall(328, 104, 124, 'r') . $cg_use('cg-roof', 222, 0, 400, 130) . '</g>'
 . '<path d="M0 232H250l16-12H390v30H0Z" fill="' . $cg_dark . '"/><path d="M0 228H248l16-12H390" stroke="' . $cg_red . '" stroke-width="3" fill="none"/>'
-. '<g class="cg-pair">' . $cg_use('cg-bride', 70, 46, 104, 187) . $cg_use('cg-groom', 158, 40, 84, 189, '', TRUE) . '</g></svg>';
+. '<g class="cg-pair">' . $cg_use('cg-bride', 70, 46, 104, 187) . $cg_groom(158, 40, 84, 189, '', TRUE) . '</g></svg>';
 } elseif ($name === 'door') {
 $o = '<svg class="cg-scene cg-scene-door" viewBox="0 0 390 250" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">'
 . '<g class="cg-house">' . $cg_wall(318, 110, 124, 'r') . $cg_use('cg-roof', 212, 6, 400, 130) . '</g>'
 . '<g class="cg-lamp"><svg x="222" y="100" width="44" height="88" viewBox="0 0 60 120"><use href="#d-lantern"/></svg></g>'
-. $cg_use('cg-bride', 44, 60, 98, 176, 'cg-b') . $cg_use('cg-groom', 150, 56, 80, 180, 'cg-g')
+. $cg_use('cg-bride', 44, 60, 98, 176, 'cg-b') . $cg_groom(150, 56, 80, 180, 'cg-g')
 . '<path d="M0 236H390v14H0Z" fill="' . $cg_dark . '"/><path d="M0 233H390" stroke="' . $cg_red . '" stroke-width="3"/></svg>';
 } elseif ($name === 'bow') {
 $o = '<svg class="cg-scene cg-scene-bow" viewBox="0 0 390 230" preserveAspectRatio="xMidYMax meet" aria-hidden="true">'
 . '<svg x="286" y="96" width="34" height="34" viewBox="0 0 60 60" color="' . $cg_shade . '"><use href="#cg-lattice"/></svg>'
 . '<svg x="70" y="96" width="34" height="34" viewBox="0 0 60 60" color="' . $cg_shade . '"><use href="#cg-lattice"/></svg>'
-. $cg_use('cg-bride', 100, 22, 106, 190, 'cg-b') . $cg_use('cg-groom', 196, 18, 86, 194, 'cg-g')
+. $cg_use('cg-bride', 100, 22, 106, 190, 'cg-b') . $cg_groom(196, 18, 86, 194, 'cg-g')
 . '<path d="M70 214H320M88 221H302" stroke="' . $cg_shade . '" stroke-width="1.5"/></svg>';
 }
 return $o;

@@ -593,3 +593,16 @@ html.cg-paged[data-theme="catgiay"].js-reveal body.wd .reveal { opacity: 1; tran
   html.cg-paged .wd-foot.cg-on > p.muted { animation-delay: 1.5s; }
   html.cg-paged .wd-foot.cg-on > p.music-credit { animation-delay: 1.8s; }
 }
+
+/* Lời chúc bay lên (nếu bật): trên điện thoại cảnh cô dâu chú rể nằm ở nửa dưới màn — cho bong bóng
+   bắt đầu phía trên cảnh để không che hai nhân vật. */
+@media (max-width: 760px) {
+  [data-theme="catgiay"] .wish-float { bottom: calc(min(330px, 40vh) + env(safe-area-inset-bottom)); }
+  [data-theme="catgiay"] .wf-item { animation-name: cg-wf-rise; }
+}
+@keyframes cg-wf-rise {
+  0% { opacity: 0; transform: translateY(16px) scale(.92); }
+  8% { opacity: 1; transform: translateY(0) scale(1); }
+  75% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-200px); }
+}
