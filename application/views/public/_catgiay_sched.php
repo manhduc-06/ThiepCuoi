@@ -27,15 +27,15 @@ if ($cgs):
 $cgs_on = 0;
 foreach ($cgs as $i => $g) { if (isset($guest_side) && $guest_side === $g[0]) { $cgs_on = $i; } }
 $cgs_hands = '<svg class="cg-scene cg-scene-hands" viewBox="0 0 390 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true">'
-. '<g class="cg-hand-l"><path d="M-10 118 124 96 140 168-10 214Z" fill="#f6ecdf" stroke="#e2cdbb" stroke-width="1.2"/>'
-. '<path d="M-10 150 128 122M-10 184 134 148" stroke="#e2cdbb" stroke-width="1" fill="none"/>'
-. '<path d="M124 96 146 93 162 164 140 168Z" fill="#fbf4ea" stroke="#a3202f" stroke-width="1.4"/>'
+. '<g class="cg-hand-l"><path d="M-10 118 124 96 140 168-10 214Z" fill="#b93445" stroke="#a3202f" stroke-width="1.2"/>'
+. '<path d="M-10 150 128 122M-10 184 134 148" stroke="#a3202f" stroke-width="1" fill="none"/>'
+. '<path d="M124 96 146 93 162 164 140 168Z" fill="#d9b877" stroke="#b08a4a" stroke-width="1.4"/>'
 . '<path d="M131 104l8-1 2 9-8 1 2 9 8-1 2 9-8 1 2 9 8-1 2 9-8 1 2 9 8-1" fill="none" stroke="#a3202f" stroke-width="1.5"/>'
 . '<path d="M148 108c18-6 40-6 58 0 12 4 22 10 26 18 2 6-4 10-12 8l-20-6c8 6 10 14 2 16-14 4-34 6-48 0Z" fill="#f0d3bf" stroke="#dcb7a2" stroke-width="1"/></g>'
-. '<g class="cg-hand-r"><path d="M400 -6 258 92 296 150 400 104Z" fill="#a3202f"/><path d="M400 30 300 96 400 70Z" fill="#861726"/>'
-. '<path d="M400 -6 330 42 400 20Z" fill="#b93445"/>'
-. '<path d="M258 92 240 104 278 162 296 150Z" fill="#861726" stroke="#f6ecdf" stroke-width="1.2"/>'
-. '<path d="M253 104l6 9-7 5 6 9 7-5 6 9-7 5 6 9 7-5 6 9-7 5" fill="none" stroke="#f6ecdf" stroke-width="1.4"/>'
+. '<g class="cg-hand-r"><path d="M400 -6 258 92 296 150 400 104Z" fill="#861726"/><path d="M400 30 300 96 400 70Z" fill="#6d1420"/>'
+. '<path d="M400 -6 330 42 400 20Z" fill="#a3202f"/>'
+. '<path d="M258 92 240 104 278 162 296 150Z" fill="#d9b877" stroke="#b08a4a" stroke-width="1.2"/>'
+. '<path d="M253 104l6 9-7 5 6 9 7-5 6 9-7 5 6 9 7-5 6 9-7 5" fill="none" stroke="#a3202f" stroke-width="1.4"/>'
 . '<path d="M246 110c-18 0-38 6-52 14-10 6-14 14-8 18 6 2 14-2 22-6-6 8-4 16 6 14 18-4 40-12 54-22Z" fill="#f6dccb" stroke="#dcb7a2" stroke-width="1"/>'
 . '<path d="M196 130c6-2 12-2 16 0M200 140c6-3 12-4 18-3" stroke="#dcb7a2" stroke-width="1" fill="none"/></g></svg>';
 ?>
