@@ -2,8 +2,8 @@
  defined('BASEPATH') OR exit('No direct script access allowed');
 
 /* Thiệp mời riêng của giao diện "Cắt giấy" (tự dùng khi trang cưới chọn Cắt giấy — Home::invite_card_data).
-   Bìa: thiếp đỏ đô dọc, viền chỉ nhũ vàng, chữ 囍 vàng, mái ngói cắt giấy dưới chân. Chạm -> tấm bìa đỏ trượt xuống,
-   tấm thiệp kem có 囍 đỏ nhô lên. Hình dáng + bố cục thiệp mở: assets/css/cards/catgiay.css. */
+   Bìa: thiếp đỏ đô dọc, viền chỉ nhũ vàng, trầu cau vàng, mái ngói cắt giấy dưới chân. Chạm -> tấm bìa đỏ trượt xuống,
+   tấm thiệp kem có trầu cau đỏ nhô lên. Hình dáng + bố cục thiệp mở: assets/css/cards/catgiay.css. */
 if ($part === 'cover'): ?>
 <span class="cgc" aria-hidden="true">
   <span class="cgc-in"><span class="cgc-in-hy"></span></span>

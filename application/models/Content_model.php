@@ -35,6 +35,10 @@ $_v28544j = $this->registry('card_styles');
 if ($_v9nxjru !== '' && $this->card_usable($_v9nxjru)) {
 return $_v9nxjru;
 }
+// Giao diện "Cắt giấy" mà chủ nhà chưa tự chọn mẫu: mặc định dùng thiệp "Thiếp đỏ cắt giấy" đi cùng giao diện.
+if ($this->get('theme') === 'catgiay' && $this->db->where('key', 'invite_card_style')->count_all_results('settings') === 0 && $this->card_usable('catgiay')) {
+return 'catgiay';
+}
 $_v78kyos = (string) $this->settings_model->get('invite_card_style', 'classic');
 return $this->card_usable($_v78kyos) ? $_v78kyos : 'classic';
 }

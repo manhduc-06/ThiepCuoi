@@ -240,10 +240,6 @@ $_v7qni4y = $_veeu6sv->couple_title();
 $_v52iklj = $_va83q32 ? strtotime($_va83q32) : 0;
 
 $_vd7rmu1 = $_veeu6sv->card_style($this->is_admin() ? (string) $this->input->get('mau') : '');
-// Giao diện "Cắt giấy" có thiệp mời riêng của nó (gọn, một màn hình) — trừ khi chủ nhà đang xem thử một mẫu khác (?mau=).
-if ($_veeu6sv->get('theme') === 'catgiay' && !($this->is_admin() && (string) $this->input->get('mau') !== '')) {
-$_vd7rmu1 = 'catgiay';
-}
 $_vev1duh = $_veeu6sv->registry('card_styles');
 return array(
 'invite_card' => TRUE,

@@ -1,5 +1,5 @@
 /* Trang phụ của khách (/a/<album>, /gui-anh, album khóa) khi trang cưới dùng giao diện "Cắt giấy".
-   Nạp SAU pub-theme.css và theme-catgiay.css (lấy biến màu, chữ, vân giấy, chữ 囍 từ đó): cùng một cột "thiệp điện thoại" 500px
+   Nạp SAU pub-theme.css và theme-catgiay.css (lấy biến màu, chữ, vân giấy, trầu cau từ đó): cùng một cột "thiệp điện thoại" 500px
    giữa nền đỏ đô như trang cưới, tiêu đề đỏ đô chữ đứng + vạch thoi, ảnh viền chỉ mảnh lệch 3px như album trên trang cưới. */
 
 html[data-theme="catgiay"] body.pub {
@@ -42,10 +42,10 @@ html[data-theme="catgiay"] body.pub .g-item img { display: block; }
 html[data-theme="catgiay"] body.pub .g-item:hover { outline-color: var(--accent-2); }
 html[data-theme="catgiay"] body.pub .g-item:hover img { transform: none; }
 
-/* Chân trang: chữ 囍 vàng nhỏ + tên đôi bạn. */
+/* Chân trang: trầu cau vàng nhỏ + tên đôi bạn. */
 html[data-theme="catgiay"] .pub-foot { padding: 20px 22px 44px; font: italic 400 1.15rem/1.5 var(--f-head); color: var(--accent); }
 html[data-theme="catgiay"] .pub-foot::before { content: ""; display: block; width: 30px; height: 30px; margin: 0 auto 12px; background: var(--cg-gold);
-  -webkit-mask: var(--cg-hy) center / contain no-repeat; mask: var(--cg-hy) center / contain no-repeat; }
+  -webkit-mask: var(--cg-mark) center / contain no-repeat; mask: var(--cg-mark) center / contain no-repeat; }
 
 /* Nút nhạc ở góc dưới của cột 500px (không đè lên thanh đầu). */
 html[data-theme="catgiay"] body.pub .music { top: auto; bottom: 16px; right: max(16px, calc(50% - 250px + 16px)); }

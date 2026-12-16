@@ -198,6 +198,9 @@ $pro_parts[] = $pf;
       <path d="M32 18c-2-3-7-2.4-7 1.2 0 3 7 7.3 7 7.3s7-4.3 7-7.3c0-3.6-5-4.2-7-1.2z" fill="currentColor"/>
     </symbol>
     <!-- Họa tiết riêng của 6 giao diện mới (ẩn mặc định, wedding-themes.css bật theo data-theme). -->
+    <!-- Trầu cau (giao diện Cắt giấy — biểu tượng cưới hỏi Việt thay chữ 囍): lá trầu hình tim + hai quả cau. -->
+    <mask id="d-tc-m" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><path fill="white" d="M50 3C61 16 86 26 87 48 88 62 76 69 64 67 58 66 53 63 50 59 47 63 42 66 36 67 24 69 12 62 13 48 14 26 39 16 50 3Z"/><g fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round"><path d="M50 57V10M50 57C43 49 31 43 20 45M50 57C45 44 40 31 41 19M50 57C57 49 69 43 80 45M50 57C55 44 60 31 59 19"/></g><g stroke="black" stroke-width="3.5" fill="white" stroke-linejoin="round"><circle cx="39" cy="84" r="11.5"/><circle cx="61" cy="84" r="11.5"/><path d="M32 72l3-5 4 3 4-3 3 5-7 3z"/><path d="M54 72l3-5 4 3 4-3 3 5-7 3z"/></g><g fill="none" stroke="black" stroke-width="1.6" stroke-linecap="round"><path d="M32 82q1 7 6 10M54 82q1 7 6 10"/></g></mask>
+    <symbol id="d-traucau" viewBox="0 0 100 100"><rect width="100" height="100" fill="currentColor" mask="url(#d-tc-m)"/></symbol>
     <symbol id="d-songhy" viewBox="0 0 100 100">
       <g fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="square" stroke-linejoin="miter">
         <path d="M8 12H45M55 12H92M26.5 3V24M73.5 3V24M15 24H38M62 24H85M15 32H38V45H15ZM62 32H85V45H62Z"/>
@@ -363,7 +366,7 @@ if ($music && !$draft && $settings['music_autoplay'] === '1' && empty($invite_ca
       <?= ed_text($c, 'c.groom_info', 'p', 'info', __('Con trai ông … và bà … (bấm để nhập)')) ?>
     </div>
     <svg class="rings" aria-hidden="true"><use href="#ico-rings"/></svg>
-    <svg class="rings rings-sh" aria-hidden="true"><use href="#d-songhy"/></svg>
+    <svg class="rings rings-sh" aria-hidden="true"><use href="#<?= $theme === 'catgiay' ? 'd-traucau' : 'd-songhy' ?>"/></svg>
     <?= $constel ?>
     <span class="couple-amp" aria-hidden="true">&amp;</span>
     <div class="person person-b">

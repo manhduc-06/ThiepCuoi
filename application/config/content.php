@@ -109,6 +109,7 @@ $config['card_styles'] = array(
 'lasercut' => array('name' => 'Ren cắt laser', 'name_en' => 'Laser-cut Lace', 'desc' => 'Lớp ren cắt laser nhấc lên, nhiều lớp chiều sâu', 'desc_en' => 'A laser-cut lace layer lifts, layered depth', 'open_ms' => 950),
 'songhy-tri' => array('name' => 'Song hỷ ba tấm', 'name_en' => 'Double Happiness Trifold', 'desc' => 'Thiệp đỏ truyền thống, hai tấm bên lần lượt mở', 'desc_en' => 'Traditional red card, side panels open one by one', 'open_ms' => 1500),
 'watercolor' => array('name' => 'Màu nước & ảnh', 'name_en' => 'Watercolour & Photo', 'desc' => 'Hoa lá màu nước, ảnh polaroid nhấc lên', 'desc_en' => 'Watercolour florals with a polaroid that lifts', 'open_ms' => 1000),
+'catgiay' => array('name' => 'Thiếp đỏ cắt giấy', 'name_en' => 'Red Paper-cut', 'desc' => 'Thiếp đỏ đô, trầu cau vàng, mở ra tấm thiệp gọn một màn', 'desc_en' => 'Burgundy card with gold betel leaf and areca, opens to a one-screen card', 'open_ms' => 1150),
 
 
 
