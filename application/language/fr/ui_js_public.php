@@ -44,7 +44,6 @@ return array(
 	'Gửi lời báo' => 'Envoyer ma réponse',
 	'{n} người|1' => '{n} personne',
 	'{n} người' => '{n} personnes',
-	'(hoặc chụp màn hình mã QR)' => '(ou faites une capture d\'écran du QR code)',
 	'Số tài khoản:' => 'Numéro de compte :',
 	'Bật nhạc' => 'Lire la musique',
 	'Tắt nhạc' => 'Couper la musique',
@@ -69,4 +68,7 @@ return array(
 	'cảm ơn bạn rất nhiều ♡' => 'merci infiniment ♡',
 	'Xong ✓' => 'Terminé ✓',
 	'Không sao chép tự động được — link đã được bôi chọn, hãy chép thủ công.' => 'Copie automatique impossible — le lien est sélectionné, veuillez le copier manuellement.',
+	'Gửi lời chúc' => 'Envoyer mes vœux',
+	'Xem thêm' => 'Lire la suite',
+	'Thu gọn' => 'Réduire',
 );

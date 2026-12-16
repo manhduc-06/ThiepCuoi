@@ -46,6 +46,5 @@ $gift_thanks = isset($voice['gift_thanks']) ? $voice['gift_thanks'] : __('Cảm 
     </article>
     <?php endforeach; ?>
   </div>
-  <p class="gift-hint"><?= e(__('Mở ứng dụng ngân hàng → Quét QR')) ?> <span data-gift-alt><?= e(__('(hoặc chọn ảnh QR đã tải)')) ?></span>.
-    <span data-gift-shot><?= e(__('Nếu không tải được, hãy chụp màn hình mã QR.')) ?></span><br><span class="gift-thanks"><?= e($gift_thanks) ?></span></p>
+  <p class="gift-hint"><span class="gift-thanks"><?= e($gift_thanks) ?></span></p>
 </section>

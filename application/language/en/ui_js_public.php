@@ -44,7 +44,6 @@ return array(
 	'Gửi lời báo' => 'Send reply',
 	'{n} người|1' => '{n} guest',
 	'{n} người' => '{n} guests',
-	'(hoặc chụp màn hình mã QR)' => '(or take a screenshot of the QR code)',
 	'Số tài khoản:' => 'Account number:',
 	'Bật nhạc' => 'Play music',
 	'Tắt nhạc' => 'Pause music',
@@ -69,4 +68,7 @@ return array(
 	'cảm ơn bạn rất nhiều ♡' => 'thank you so much ♡',
 	'Xong ✓' => 'Done ✓',
 	'Không sao chép tự động được — link đã được bôi chọn, hãy chép thủ công.' => 'Couldn\'t copy automatically — the link is selected, please copy it manually.',
+	'Gửi lời chúc' => 'Send wishes',
+	'Xem thêm' => 'Read more',
+	'Thu gọn' => 'Show less',
 );

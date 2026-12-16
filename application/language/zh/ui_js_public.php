@@ -43,7 +43,6 @@ return array(
 	'Gửi xác nhận tham dự' => '确认出席',
 	'Gửi lời báo' => '发送回复',
 	'{n} người' => '{n} 人',
-	'(hoặc chụp màn hình mã QR)' => '（或截屏保存二维码）',
 	'Số tài khoản:' => '账号：',
 	'Bật nhạc' => '播放音乐',
 	'Tắt nhạc' => '暂停音乐',
@@ -68,4 +67,7 @@ return array(
 	'cảm ơn bạn rất nhiều ♡' => '非常感谢您 ♡',
 	'Xong ✓' => '完成 ✓',
 	'Không sao chép tự động được — link đã được bôi chọn, hãy chép thủ công.' => '无法自动复制——链接已选中，请手动复制。',
+	'Gửi lời chúc' => '送上祝福',
+	'Xem thêm' => '展开',
+	'Thu gọn' => '收起',
 );

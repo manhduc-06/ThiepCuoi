@@ -156,11 +156,10 @@ $ic_fam = array_reverse($ic_fam);
           </div>
           <?php endif; ?>
           <?php  ?>
-          <label class="ic-msg ic-phone"><span><?= e(__('Số điện thoại')) ?> <small><?= e(__('(không bắt buộc)')) ?></small></span>
+          <label class="ic-msg ic-phone"><span><?= e(__('Số điện thoại')) ?></span>
             <input type="tel" name="phone" maxlength="20" inputmode="tel" autocomplete="tel" value="<?= e(isset($invite['phone']) ? (string) $invite['phone'] : '') ?>"></label>
-          <label class="ic-msg"><span><?= e(__('Lời chúc gửi cô dâu chú rể')) ?> <small><?= e(__('(không bắt buộc)')) ?></small></span>
-            <textarea name="message" rows="3" maxlength="1000"<?= $msg_note !== '' ? ' aria-describedby="ic-msg-note"' : '' ?>><?= e((string) $invite['message']) ?></textarea>
-            <?php if ($msg_note !== ''): ?><small class="ic-note" id="ic-msg-note"><?= e($msg_note) ?></small><?php endif; ?></label>
+          <label class="ic-msg"><span><?= e(__('Lời chúc gửi cô dâu chú rể')) ?></span>
+            <textarea name="message" rows="3" maxlength="1000"><?= e((string) $invite['message']) ?></textarea></label>
           <p class="ic-err" data-ic-err role="alert" hidden></p>
           <div class="ic-form-actions">
             <button type="submit" class="ic-btn ic-btn-yes" data-ic-submit><?= e(__('Gửi xác nhận')) ?></button>

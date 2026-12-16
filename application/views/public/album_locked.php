@@ -3,7 +3,7 @@
 <section class="wrap narrow lock">
   <p class="lock-icon" aria-hidden="true">🔒</p>
   <h1 class="page-title"><?= e($album['title']) ?></h1>
-  <p class="muted"><?= e(__('Album này cần mật khẩu. Hỏi cô dâu chú rể để được xem nhé.')) ?></p>
+  <p class="muted"><?= e(__('Album này cần mật khẩu.')) ?></p>
   <?php if ($error): ?><p class="err"><?= e($error) ?></p><?php endif; ?>
   <form method="post" action="<?= base_url('a/' . $album['slug'] . '/unlock') ?>" class="stack">
     <?= csrf_field() ?>

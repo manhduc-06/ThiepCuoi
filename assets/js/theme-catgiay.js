@@ -27,6 +27,11 @@
   [['#couple', 'Hai bên gia đình'], ['#event', 'Lễ cưới'], ['#location', 'Địa điểm'], ['#lich-trinh', 'Lịch trình'], ['section.quote', 'Lời yêu thương'], ['#gallery', 'Album'],
     ['section.cta', 'Gửi ảnh'], ['#rsvp', 'Xác nhận'], ['#loi-chuc', 'Lời chúc'], ['#mung-cuoi', 'Mừng cưới']].forEach(function (p) {
     var el = $(p[0]);
+    if (p[0] === '#loi-chuc' && el) {             // 2 màn: (a) form gửi lời chúc · (b) đọc lời chúc (chưa có lời nào thì chưa có màn b)
+      add(el, t('Gửi lời chúc'), 'a');
+      if ($('[data-wish-list] .wish', el)) add(el, title(el, t(p[1])), 'b');
+      return;
+    }
     add(el, title(el, t(p[1])));
   });
   add($('footer.wd-foot'), t('Lời cảm ơn'));
@@ -42,10 +47,39 @@
   var btnPrev = bar.children[0], btnAuto = bar.children[1], count = btnAuto.lastElementChild, btnNext = bar.children[2];
   body.appendChild(bar);
 
-  var cur = -1, lockUntil = 0;
+  var cur = -1, lockUntil = 0, navBar = $('[data-nav]');
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var arm = function () {};                       // gán thật ở phần "Tự lật" bên dưới
   var edges = function () {}, edgeTop = 0, edgeBottom = 0;   // gán thật ở phần lăn chuột bên dưới
+
+  var labels = function () {
+    var i = cur, first = i === 0, last = i === pages.length - 1;
+    btnPrev.hidden = first;
+    if (!first) btnPrev.lastElementChild.textContent = pages[i - 1].label;
+    btnNext.firstElementChild.textContent = first ? t('Mở thiệp') : (last ? t('Về đầu thiệp') : pages[i + 1].label);
+    count.textContent = (i + 1) + ' / ' + pages.length;
+  };
+
+  // Lời chúc quá dài: thu còn 6 dòng + nút "Xem thêm" / "Thu gọn".
+  var wishList = $('[data-wish-list]');
+  var clampWishes = function () {
+    if (!wishList) return;
+    [].forEach.call(wishList.querySelectorAll('.wish:not([hidden]):not([data-cg-cut])'), function (w) {
+      var p = $('p', w);
+      if (!p || !p.clientHeight) return;
+      w.setAttribute('data-cg-cut', '');
+      if (p.scrollHeight <= p.clientHeight + 4) return;
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'cg-wish-more'; b.textContent = t('Xem thêm');
+      b.setAttribute('aria-expanded', 'false');
+      b.addEventListener('click', function () {
+        var open = w.classList.toggle('cg-open');
+        b.textContent = open ? t('Thu gọn') : t('Xem thêm');
+        b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      p.parentNode.insertBefore(b, p.nextSibling);
+    });
+  };
 
   var show = function (i, dir, anchor) {
     i = (i + pages.length) % pages.length;
@@ -59,11 +93,9 @@
     if (!reduced && cur !== -1) p.el.classList.add(dir < 0 ? 'cg-back' : 'cg-fwd');
     if (cur !== -1) { var hint = $('[data-music-hint]'); if (hint) hint.hidden = true; }   // như khi cuộn: khách đã tương tác -> tắt gợi ý nhạc
     cur = i;
-    var first = i === 0, last = i === pages.length - 1;
-    btnPrev.hidden = first;
-    if (!first) btnPrev.lastElementChild.textContent = pages[i - 1].label;
-    btnNext.firstElementChild.textContent = first ? t('Mở thiệp') : (last ? t('Về đầu thiệp') : pages[i + 1].label);
-    count.textContent = (i + 1) + ' / ' + pages.length;
+    root.classList.toggle('cg-dark', p.el.matches('.quote'));   // ảnh nền tối -> logo + ☰ màu kem
+    labels();
+    if (p.part === 'b') clampWishes();
     var sb = root.style.scrollBehavior;
     root.style.scrollBehavior = 'auto';           // app.css đặt smooth cho html — sang màn mới phải về đầu màn ngay
     window.scrollTo(0, 0);
@@ -86,7 +118,7 @@
       var p = pages[i];
       if (p.el !== target && !p.el.contains(target)) continue;
       if (p.part) {
-        var inB = !!(target.closest && target.closest('.intro-main, .photowall'));
+        var inB = !!(target.closest && target.closest('.intro-main, .photowall, .wish-list, .wish-more-row'));
         if ((p.part === 'b') !== inB) continue;
       }
       show(i, i < cur ? -1 : 1, target);
@@ -102,6 +134,18 @@
   root.classList.add('cg-paged');
   if (!reveal(byHash(location.hash))) show(0, 1);
   lockUntil = 0;
+
+  // Khách vừa gửi lời chúc / bấm "Xem thêm lời chúc": thu gọn lời mới hiện; lời chúc đầu tiên thì thêm màn đọc lời chúc.
+  if (wishList && window.MutationObserver) new MutationObserver(function () {
+    var at = -1, has = false;
+    pages.forEach(function (p, i) { if (p.el.id === 'loi-chuc') { if (p.part === 'b') has = true; else at = i; } });
+    if (!has && at > -1 && $('.wish', wishList)) {
+      pages.splice(at + 1, 0, { el: pages[at].el, label: title(pages[at].el, t('Lời chúc')), part: 'b' });
+      if (cur > at) cur++;
+      labels();
+    }
+    clampWishes();
+  }).observe(wishList, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
 
   btnPrev.addEventListener('click', function () { go(-1); });
   btnNext.addEventListener('click', function () { go(1); });
@@ -144,6 +188,7 @@
     var now = Date.now();
     edgeTop = atTop() ? (edgeTop || now) : 0;
     edgeBottom = atBottom() ? (edgeBottom || now) : 0;
+    if (navBar) navBar.classList.toggle('cg-stuck', window.scrollY > 4);   // cuộn chút là thanh menu có nền, tiêu đề không đè logo
   };
   edges();
   window.addEventListener('scroll', edges, { passive: true });

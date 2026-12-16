@@ -163,9 +163,6 @@ return '<button type="button" class="' . $class . '" data-ics="' . e($d['start']
 $rsvp_inv = $invite ?: $rsvp_prev;
 $v = $voice;
 
-$msg_note = ($settings['wishes_enabled'] ?? '1') !== '1' ? ''
-: (($settings['wishes_approval'] ?? '0') === '1' ? __('Lời nhắn sẽ hiện trong mục Lời chúc trên trang cưới sau khi cô dâu chú rể duyệt.')
-: __('Lời nhắn sẽ hiện trong mục Lời chúc trên trang cưới.'));
 
 
 
@@ -255,7 +252,7 @@ $pro_parts[] = $pf;
 </svg>
 <?php $cg = $draft || $theme === 'catgiay'; if ($cg) include __DIR__ . '/_catgiay.php'; ?>
 <?php $slot = 'defs'; foreach ($pro_parts as $pf) include $pf; ?>
-<?php if (!empty($invite_card)) $this->load->view('public/_invite_card', array('msg_note' => $msg_note));  ?>
+<?php if (!empty($invite_card)) $this->load->view('public/_invite_card');  ?>
 
 <?php $fx = $c->fx(); ?>
 <div class="fx" data-fx="<?= e($fx) ?>" aria-hidden="true"><?php for ($i = 0; $i < 14; $i++): ?><i></i><?php endfor; ?></div>
@@ -527,12 +524,11 @@ return ($theme === 'songhy' && $i % 6 === 0) || ($theme === 'tapchi' && ($i % 9 
       <?php if ($g_max > 1): ?>
       <label><?= e($v['count']) ?><input type="number" name="guests" min="1" max="<?= $g_max ?>" inputmode="numeric" value="<?= $rsvp_inv && $rsvp_inv['guests'] ? min($g_max, (int) $rsvp_inv['guests']) : 1 ?>"></label>
       <?php else: ?><input type="hidden" name="guests" value="1"><?php endif; ?>
-      <label><?= e(__('Số điện thoại')) ?> <small><?= e(__('(không bắt buộc)')) ?></small><input name="phone" inputmode="tel" maxlength="20" autocomplete="tel" aria-describedby="rsvp-phone-hint">
+      <label><?= e(__('Số điện thoại')) ?><input name="phone" inputmode="tel" maxlength="20" autocomplete="tel" aria-describedby="rsvp-phone-hint">
         <?php  ?>
         <?php if ($rsvp_inv && $rsvp_inv['status'] !== 'pending'): ?><small class="field-hint" id="rsvp-phone-hint"><?= e(__('Để trống nếu không đổi')) ?></small><?php endif; ?></label>
     </div>
-    <label><?= e(__('Lời chúc gửi cô dâu chú rể')) ?> <small><?= e(__('(không bắt buộc)')) ?></small><textarea name="message" rows="3" maxlength="1000"<?= $msg_note !== '' ? ' aria-describedby="rsvp-msg-note"' : '' ?>><?= e($rsvp_inv ? (string) $rsvp_inv['message'] : '') ?></textarea>
-      <?php if ($msg_note !== ''): ?><small class="field-hint" id="rsvp-msg-note"><?= e($msg_note) ?></small><?php endif; ?></label>
+    <label><?= e(__('Lời chúc gửi cô dâu chú rể')) ?><textarea name="message" rows="3" maxlength="1000"><?= e($rsvp_inv ? (string) $rsvp_inv['message'] : '') ?></textarea></label>
     <p class="err" data-form-err role="alert" hidden></p>
     <button class="btn btn-accent" type="submit"><?= e(__('Gửi xác nhận')) ?></button>
   </form>

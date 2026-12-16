@@ -88,7 +88,7 @@ const DEFAULTS = array(
 
 'gift_enabled' => '0',
 'gift_title' => 'Hộp mừng cưới',
-'gift_text' => 'Sự hiện diện của bạn là món quà lớn nhất. Nếu không thể đến chung vui, bạn có thể gửi lời chúc mừng qua mã QR dưới đây.',
+'gift_text' => 'Sự hiện diện của bạn là món quà lớn nhất.',
 'gift_note' => '',
 'gift_groom_bin' => '', 'gift_groom_acct' => '', 'gift_groom_holder' => '',
 'gift_bride_bin' => '', 'gift_bride_acct' => '', 'gift_bride_holder' => '',
@@ -146,6 +146,10 @@ return $_vemhodx . $_vcbkgvu !== '' ? $_vemhodx . $_vcbkgvu : __c('Đám cưới
 public function localized($_v6zcvlw)
 {
 $_v3rh91m = (string) $this->get($_v6zcvlw, '');
+// Trang cũ đã lưu câu mặc định dài trước đây: coi như câu mặc định mới (vẫn được dịch).
+if ($_v6zcvlw === 'gift_text' && $_v3rh91m === 'Sự hiện diện của bạn là món quà lớn nhất. Nếu không thể đến chung vui, bạn có thể gửi lời chúc mừng qua mã QR dưới đây.') {
+$_v3rh91m = self::DEFAULTS['gift_text'];
+}
 return (isset(self::DEFAULTS[$_v6zcvlw]) && $_v3rh91m === self::DEFAULTS[$_v6zcvlw]) ? __c($_v3rh91m) : $_v3rh91m;
 }
 }

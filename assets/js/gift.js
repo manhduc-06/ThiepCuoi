@@ -23,13 +23,6 @@
     }, { threshold: th }).observe(sec);
   }
 
-  // Trình duyệt trong Zalo/Messenger/Facebook… hay chặn tải file: gợi ý chụp màn hình thay cho "chọn ảnh QR đã tải".
-  var inApp = /Zalo|FBAN|FBAV|FB_IAB|Messenger|Instagram|Line\//i.test(navigator.userAgent || '');
-  if (sec && (inApp || !('download' in document.createElement('a')))) {
-    var alt = sec.querySelector('[data-gift-alt]');
-    if (alt) alt.textContent = __('(hoặc chụp màn hình mã QR)');
-  }
-
   if (!window.qrcode) return;
   var draw = function (box) {
     var qr = window.qrcode(0, 'M');

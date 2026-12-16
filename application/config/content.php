@@ -25,7 +25,7 @@ $config['content_text'] = array(
 'c.event_title' => array('Lễ thành hôn', 60, FALSE),
 // Tiêu đề lễ trên thiệp gửi khách nhà gái (thiệp nhà trai / khách chung dùng c.event_title).
 'c.event_title_bride' => array('Lễ vu quy', 60, FALSE),
-'c.event_text' => array('Cùng đếm ngược tới ngày vui của chúng mình', 200, TRUE),
+'c.event_text' => array('Cùng đếm ngược tới ngày vui', 200, TRUE),
 'c.location_title' => array('Địa điểm tổ chức', 60, FALSE),
 // Giao diện "Cắt giấy": màn "Lịch trình ngày vui" — mỗi dòng một mốc "giờ + việc"; để trống cả hai thì không có màn này.
 'c.schedule_title' => array('Lịch trình ngày vui', 60, FALSE),
@@ -34,9 +34,9 @@ $config['content_text'] = array(
 'c.quote' => array('Yêu nhau không phải là nhìn nhau, mà là cùng nhau nhìn về một hướng.', 200, TRUE),
 'c.album_title' => array('Album ảnh cưới', 60, FALSE),
 'c.upload_title' => array('Bạn có ảnh đẹp của chúng mình?', 80, FALSE),
-'c.upload_text' => array('Gửi tặng cô dâu chú rể những khoảnh khắc bạn đã chụp — không cần cài ứng dụng, không cần đăng nhập.', 300, TRUE),
+'c.upload_text' => array('Gửi tặng cô dâu chú rể những khoảnh khắc bạn đã chụp.', 300, TRUE),
 'c.rsvp_title' => array('Xác nhận tham dự', 60, FALSE),
-'c.rsvp_text' => array('Hãy cho chúng mình biết bạn có đến chung vui được không nhé!', 300, TRUE),
+'c.rsvp_text' => array('Bạn sẽ đến chung vui chứ?', 300, TRUE),
 'c.invite_greeting' => array('Trân trọng kính mời', 60, FALSE),
 'c.wishes_title' => array('Lời chúc', 60, FALSE),
 'c.footer' => array('Cảm ơn bạn đã đến chung vui cùng chúng mình ♡', 200, TRUE),

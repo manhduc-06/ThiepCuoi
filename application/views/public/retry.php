@@ -22,9 +22,9 @@ $vis['phone'] = __('Số điện thoại');
       <label><?= e(__('Tên')) ?><input name="name" maxlength="80" required value="<?= e($fields['name']) ?>" autocomplete="name"></label>
     <?php endif; ?>
     <?php if (isset($vis['phone'])): ?>
-      <label><?= e(__('Số điện thoại')) ?> <small><?= e(__('(không bắt buộc)')) ?></small><input name="phone" type="tel" maxlength="20" inputmode="tel" value="<?= e($fields['phone']) ?>" autocomplete="tel"<?= ($error_field ?? '') === 'phone' ? ' aria-invalid="true" autofocus' : '' ?>></label>
+      <label><?= e(__('Số điện thoại')) ?><input name="phone" type="tel" maxlength="20" inputmode="tel" value="<?= e($fields['phone']) ?>" autocomplete="tel"<?= ($error_field ?? '') === 'phone' ? ' aria-invalid="true" autofocus' : '' ?>></label>
     <?php endif; ?>
-    <label><?= e($vis['message']) ?><?= $action === 'loi-chuc' ? '' : ' <small>' . e(__('(không bắt buộc)')) . '</small>' ?>
+    <label><?= e($vis['message']) ?>
       <textarea name="message" rows="4" maxlength="1000"<?= $action === 'loi-chuc' ? ' required' : '' ?>><?= e($fields['message'] ?? '') ?></textarea></label>
     <button class="btn btn-accent" type="submit"><?= e($action === 'loi-chuc' ? __('Gửi lại lời chúc') : __('Gửi lại xác nhận')) ?></button>
   </form>
