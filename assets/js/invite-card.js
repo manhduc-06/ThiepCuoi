@@ -75,8 +75,9 @@
       return;
     }
     card.classList.add('is-opening');
-    // Cắt giấy: giấy vừa rút khỏi phong bì (chưa hiện chữ thiệp) là mờ dần vào bìa.
-    if (straight) { setTimeout(close, Math.min(650, openMs * 0.55)); return; }
+    // Cắt giấy: phong bì mở, tờ giấy rút ra rồi giữ lại một nhịp (.ic-straight: phong bì không tự mờ, invite-card.css),
+    // sau đó cả phong bì mờ dần vào bìa trang — không hiện tấm thiệp chữ.
+    if (straight) { card.classList.add('ic-straight'); setTimeout(close, 1100); return; }
     setTimeout(function () {
       card.classList.add('is-open');
       card.classList.remove('is-opening');
