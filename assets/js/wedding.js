@@ -32,11 +32,13 @@
     var esc = function (s) { return String(s || '').replace(/([,;\\])/g, '\\$1').replace(/\n/g, '\\n'); };
     var allday = g('allday') === '1';
     var start = g('start') || b.getAttribute('data-ics');
-    // Chỉ iPhone/iPad/Mac (trình duyệt thật) mới mở file .ics thành "Thêm sự kiện" của ứng dụng Lịch. Android, Windows,
-    // trình duyệt trong Zalo/Facebook chỉ tải file về -> mở Google Calendar với sự kiện điền sẵn, khách bấm Lưu.
+    // iPhone/iPad/Mac (Safari thật): mở file lịch từ máy chủ (/lich.ics, text/calendar, không tải về) -> hiện ngay màn
+    // "Thêm vào Lịch". Android và trình duyệt trong Zalo/Facebook không mở được file lịch (chỉ tải về, hoặc không có gì
+    // xảy ra) -> mở Google Calendar với sự kiện điền sẵn, khách bấm Lưu (đồng bộ về ứng dụng Lịch trong máy).
     var ua = navigator.userAgent;
     var apple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && (navigator.maxTouchPoints > 1 || /Safari/.test(ua) && !/Chrome|Chromium|Edg|Firefox/.test(ua)));
     var inApp = /Zalo|FBAN|FBAV|FB_IAB|Instagram|Line\/|TikTok|musical_ly/i.test(ua);
+    if (apple && !inApp && b.getAttribute('data-ics-href')) { location.href = b.getAttribute('data-ics-href'); return; }
     if (!apple || inApp) {
       var end = g('end');
       if (!end) {   // máy chủ thường gửi sẵn giờ kết thúc; thiếu thì: cả ngày -> +1 ngày, có giờ -> +4 giờ
@@ -47,15 +49,10 @@
       var q = new URLSearchParams({ action: 'TEMPLATE', text: g('title'), dates: start + '/' + end,
         location: g('location'), details: location.origin + location.pathname });
       var gcal = 'https://calendar.google.com/calendar/render?' + q.toString();
-      if (/Android/i.test(ua)) {
-        // Android: mở thẳng ứng dụng Lịch trong máy (Samsung, Google…) với sự kiện điền sẵn — không cần đăng nhập Google.
-        // Trình duyệt không cho mở ứng dụng thì tự chuyển sang Google Calendar trên web.
-        var ms = function (t) { return Date.UTC(+t.slice(0, 4), +t.slice(4, 6) - 1, +t.slice(6, 8), +t.slice(9, 11) || 0, +t.slice(11, 13) || 0); };
-        var x = function (k, v) { return k + '=' + encodeURIComponent(v) + ';'; };
-        location.href = 'intent:#Intent;action=android.intent.action.INSERT;type=vnd.android.cursor.dir/event;'
-          + x('S.title', g('title')) + x('S.eventLocation', g('location')) + x('S.description', location.origin + location.pathname)
-          + 'l.beginTime=' + ms(start) + ';l.endTime=' + ms(end) + ';' + (allday ? 'B.allDay=true;' : '')
-          + x('S.browser_fallback_url', gcal) + 'end';
+      // Trong Zalo/Facebook không đăng nhập Google, không mở được ứng dụng Lịch -> chỉ khách mở bằng trình duyệt.
+      if (inApp) {
+        var msg = __('Zalo/Facebook chưa cho thêm vào lịch. Bấm ⋯ ở góc trên → "Mở bằng trình duyệt", rồi bấm lại "Thêm vào lịch".');
+        if (window.AC && AC.toast) AC.toast(msg); else alert(msg);
         return;
       }
       window.open(gcal, '_blank', 'noopener');

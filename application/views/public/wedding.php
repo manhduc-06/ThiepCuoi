@@ -156,7 +156,7 @@ return '';
 }
 return '<button type="button" class="' . $class . '" data-ics="' . e($d['start']) . '" data-ics-start="' . e($d['start']) . '"'
 . ' data-ics-end="' . e($d['end']) . '"' . ($d['allday'] ? ' data-ics-allday="1"' : '')
-. ' data-ics-title="' . e($d['title']) . '" data-ics-location="' . e($d['location']) . '" data-ics-uid="' . e($d['uid']) . '">'
+. ' data-ics-title="' . e($d['title']) . '" data-ics-location="' . e($d['location']) . '" data-ics-uid="' . e($d['uid']) . '" data-ics-href="' . e(base_url('lich.ics?id=' . rawurlencode($d['uid']))) . '">'
 . e($label) . '</button>';
 };
 

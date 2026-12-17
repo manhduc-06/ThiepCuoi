@@ -343,6 +343,36 @@ return NULL;
 }
 return array('title' => $this->settings_model->localized('gift_title'), 'text' => $this->settings_model->localized('gift_text'), 'accounts' => $_vx4xbmo);
 }
+/**
+ * /lich.ics?id=<uid> — file lịch (.ics) của 1 sự kiện, mở thẳng trong trình duyệt (không tải về): iPhone/iPad hiện
+ * ngay màn "Thêm vào Lịch". Chỉ dựng từ sự kiện của chính trang (theo uid), không nhận nội dung từ địa chỉ.
+ */
+public function ics()
+{
+$this->content_model->use_published();
+$_vc = $this->content_model;
+$_vd = $this->ics_data($_vc->events(), $_vc->get('wedding_date'), $_vc->get('wedding_time'), $_vc->couple_title());
+$_vid = (string) $this->input->get('id');
+$_vev = NULL;
+foreach (array_merge(array($_vd['main']), $_vd['events']) as $_vx) {
+if ($_vx && hash_equals($_vx['uid'], $_vid)) { $_vev = $_vx; break; }
+}
+if (!$_vev) {
+show_404();
+}
+$_vesc = function ($t) { return str_replace(array("\\", ';', ',', "\r\n", "\n"), array('\\\\', '\\;', '\\,', '\\n', '\\n'), (string) $t); };
+$_vday = $_vev['allday'];
+$_vlines = array('BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//AnhCuoi//VI', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
+'UID:' . $_vev['uid'], 'DTSTAMP:' . gmdate('Ymd\THis\Z'),
+($_vday ? 'DTSTART;VALUE=DATE:' : 'DTSTART:') . $_vev['start'], ($_vday ? 'DTEND;VALUE=DATE:' : 'DTEND:') . $_vev['end'],
+'SUMMARY:' . $_vesc($_vev['title']), 'LOCATION:' . $_vesc($_vev['location']), 'URL:' . base_url(),
+'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:' . $_vesc($_vev['title']), 'END:VALARM',
+'END:VEVENT', 'END:VCALENDAR');
+$this->output->set_content_type('text/calendar', 'utf-8')
+->set_header('Content-Disposition: inline; filename="dam-cuoi.ics"')
+->set_header('Cache-Control: no-store')
+->set_output(implode("\r\n", $_vlines) . "\r\n");
+}
 private function ics_data(array $_vwqdjo7, $_vahc76t, $_v7dfoxw, $_ve7l4cr)
 {
 $_vx0bzei = array('main' => NULL, 'events' => array());

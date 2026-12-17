@@ -15,6 +15,7 @@ $route['gui-anh/upload'] = 'guest/upload';
 $route['loi-chuc'] = 'guest/wish';
 $route['moi/(:any)'] = 'home/invite/$1';
 $route['xac-nhan'] = 'guest/rsvp';
+$route['lich\.ics'] = 'home/ics';
 
 $route['admin'] = 'admin/dashboard';
 $route['admin/login'] = 'auth/login';
