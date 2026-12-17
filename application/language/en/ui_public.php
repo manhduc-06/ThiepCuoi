@@ -47,6 +47,7 @@ return array(
 	'Chạm để nghe nhạc' => 'Tap to play music',
 	'Thiệp mời cưới' => 'Wedding Invitation',
 	'Mở thiệp' => 'Open invitation',
+	'Xem thiệp' => 'View invitation',
 	'Số đặc biệt' => 'Special Issue',
 	'Ấn bản cưới' => 'Wedding Edition',
 	'Ảnh nghiêng trái' => 'Tilted photo (left)',

@@ -64,14 +64,14 @@ $ic_part = function ($part) use ($ic_view, $ic_cv) {
 get_instance()->load->view($ic_view, array('part' => $part, 'cv' => $ic_cv));
 };
 ?>
-<div class="ic ic--<?= e($ic_style) ?><?= $ic_answered ? ' is-open is-instant' : '' ?><?= mb_strlen((string) $card_name) >= 22 ? ' ic--long' : '' ?>" id="thiep-moi" data-invite-card data-key="<?= e($ic_key) ?>"
+<div class="ic ic--<?= e($ic_style) ?><?= $ic_answered && $theme !== 'catgiay' ? ' is-open is-instant' : '' ?><?= mb_strlen((string) $card_name) >= 22 ? ' ic--long' : '' ?>" id="thiep-moi" data-invite-card data-key="<?= e($ic_key) ?>"
      data-card-style="<?= e($ic_style) ?>" data-open-ms="<?= (int) $card_open_ms ?>"
      data-status="<?= e($ic_status) ?>" data-guests="<?= (int) $invite['guests'] ?>" data-preview="<?= $card_preview ? '1' : '0' ?>"
      data-t-form-yes="<?= e($card_limit <= 1 ? $v['form_yes1'] : $v['form_yes']) ?>" data-t-form-no="<?= e($v['form_no']) ?>" data-t-done-yes="<?= e($v['done_yes']) ?>"
      data-t-done-no="<?= e($v['done_no']) ?>" data-t-thanks-yes="<?= e($v['thanks_yes']) ?>" data-t-thanks-no="<?= e($v['thanks_no']) ?>"
      role="dialog" aria-modal="true" aria-labelledby="ic-name">
   <script>(function(){var c=document.getElementById('thiep-moi'),s=null;try{s=sessionStorage.getItem(c.getAttribute('data-key'))}catch(e){}
-  if(s==='closed'||location.hash){c.className+=' is-closed'}else{document.documentElement.className+=' ic-lock';if(s==='open')c.className+=' is-open is-instant';if(/\bis-open\b/.test(c.className))document.documentElement.className+=' ic-open'}})();</script>
+  if(s==='closed'||location.hash||(s==='open'&&document.documentElement.getAttribute('data-theme')==='catgiay')){c.className+=' is-closed'}else{document.documentElement.className+=' ic-lock';if(s==='open')c.className+=' is-open is-instant';if(/\bis-open\b/.test(c.className))document.documentElement.className+=' ic-open'}})();</script>
   <div class="ic-backdrop" aria-hidden="true"></div>
   <div class="ic-scroll">
     <?php if ($card_preview): ?><p class="ic-preview"><?= e(__('Bản xem trước của chủ nhà — không tính là khách đã mở thiệp')) ?></p><?php endif; ?>

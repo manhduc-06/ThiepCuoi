@@ -267,9 +267,10 @@ $pro_parts[] = $pf;
   </nav>
   <a class="wd-mono" href="#top" aria-label="<?= e(__('Về đầu trang')) ?>"><span><?= e($m1) ?></span><i>♡</i><span><?= e($m2) ?></span></a>
   <nav class="wd-nav-r">
+    <?php if ($rsvp_on && $theme === 'catgiay'): ?><a href="#rsvp"><?= e(__('Xác nhận')) ?></a><?php endif; // Cắt giấy: theo thứ tự màn ?>
     <?php if ($show_gallery): ?><a href="#gallery">Album</a><?php endif; ?>
     <?php if ($settings['guest_upload'] === '1'): ?><a href="<?= base_url('gui-anh') ?>"><?= e(__('Gửi ảnh')) ?></a><?php endif; ?>
-    <?php if ($rsvp_on): ?><a href="#rsvp"><?= e(__('Xác nhận')) ?></a><?php endif; ?>
+    <?php if ($rsvp_on && $theme !== 'catgiay'): ?><a href="#rsvp"><?= e(__('Xác nhận')) ?></a><?php endif; ?>
     <?php if ($settings['wishes_enabled'] === '1'): ?><a href="#loi-chuc"><?= e(__('Lời chúc')) ?></a><?php endif; ?>
   </nav>
   <button class="wd-burger" type="button" aria-label="<?= e(__('Mở menu')) ?>" aria-expanded="false" data-burger>☰</button>
@@ -448,6 +449,47 @@ if ($music && !$draft && $settings['music_autoplay'] === '1' && empty($invite_ca
 
 <?php if ($cg) include __DIR__ . '/_catgiay_sched.php'; ?>
 
+<?php /* Xác nhận tham dự dựng sẵn ở đây; Cắt giấy (lật từng màn) đặt ngay sau Địa điểm/Lịch trình — khách vừa xem
+   ngày giờ, nơi tổ chức là lúc dễ trả lời nhất. Giao diện khác giữ chỗ cũ (sau Album / Gửi ảnh). */
+ob_start(); ?>
+<?php if ($rsvp_on): ?>
+<section class="wrap rsvp" id="rsvp">
+  <?php $slot = 'rsvp'; foreach ($pro_parts as $pf) include $pf; ?>
+  <div class="sec-head"><?= ed_text($c, 'c.rsvp_title', 'h2') ?><div class="divider"><span>♥</span></div></div>
+  <?php $answered = $rsvp_inv && $rsvp_inv['status'] !== 'pending'; ?>
+  <form class="paper rsvp-card" method="post" action="<?= base_url('xac-nhan') ?>" data-rsvp-form data-ajax-form novalidate>
+    <?= csrf_field() ?>
+    <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <?php if (!$invite): ?><?= ed_text($c, 'c.rsvp_text', 'p', 'center lead') ?><?php endif; // thiệp riêng: dòng "Lời mời dành cho …" đã đủ ?>
+    <?php if ($invite): ?>
+      <input type="hidden" name="code" value="<?= e($invite['code']) ?>">
+      <p class="rsvp-invitee"><?= e(__('Lời mời dành cho')) ?> <b><?= e($invite['name']) ?></b></p>
+    <?php else: ?>
+      <label><?= e(__('Tên của bạn')) ?><input name="name" maxlength="80" required autocomplete="name" value="<?= e($rsvp_prev ? (string) $rsvp_prev['name'] : '') ?>"></label>
+    <?php endif; ?>
+    <?php // Đã trả lời: một dòng ngắn trong thẻ (trước là một ô riêng phía trên + câu hướng dẫn dài). ?>
+    <p class="rsvp-status" data-rsvp-done role="status"<?= $answered ? '' : ' hidden' ?>><b data-rsvp-done-title><?= $answered ? e($rsvp_inv['status'] === 'yes' ? $v['done_yes'] : $v['done_no']) : '' ?></b><span data-rsvp-done-sub><?= $answered && $rsvp_inv['status'] === 'yes' ? ' · ' . e(__('{n} người', array('n' => (int) $rsvp_inv['guests']))) : '' ?></span></p>
+    <div class="rsvp-choice" role="radiogroup" aria-label="<?= e(__('Có tham dự không?')) ?>">
+      <label><input type="radio" name="attend" value="yes" required <?= $rsvp_inv && $rsvp_inv['status'] === 'yes' ? 'checked' : '' ?>><span>✓ <?= e(__('Sẽ tham dự')) ?></span></label>
+      <label><input type="radio" name="attend" value="no" <?= $rsvp_inv && $rsvp_inv['status'] === 'no' ? 'checked' : '' ?>><span>♡ <?= e(__('Online')) ?></span></label>
+    </div>
+    <?php $g_max = $rsvp_inv && !empty($rsvp_inv['max_guests']) ? max(1, min(20, (int) $rsvp_inv['max_guests'])) : 20; ?>
+    <div class="row2" data-rsvp-yes>
+      <?php if ($g_max > 1): ?>
+      <label><?= e($v['count']) ?><input type="number" name="guests" min="1" max="<?= $g_max ?>" inputmode="numeric" value="<?= $rsvp_inv && $rsvp_inv['guests'] ? min($g_max, (int) $rsvp_inv['guests']) : 1 ?>"></label>
+      <?php else: ?><input type="hidden" name="guests" value="1"><?php endif; ?>
+      <label><?= e(__('Số điện thoại')) ?><input name="phone" inputmode="tel" maxlength="20" autocomplete="tel"></label>
+    </div>
+    <label><?= e(__('Lời chúc gửi cô dâu chú rể')) ?><textarea name="message" rows="3" maxlength="1000"><?= e($rsvp_inv ? (string) $rsvp_inv['message'] : '') ?></textarea></label>
+    <p class="err" data-form-err role="alert" hidden></p>
+    <button class="btn btn-accent" type="submit"><?= e(__('Gửi xác nhận')) ?></button>
+  </form>
+  <div class="paper form-thanks" data-form-thanks role="status" tabindex="-1" hidden></div>
+  <?php if ($cg): ?><div class="cg-door" aria-hidden="true"><?= $cg_scene('door') ?></div><?php endif; ?>
+</section>
+<?php endif; ?>
+<?php $rsvp_html = ob_get_clean(); if ($theme === 'catgiay') echo $rsvp_html; ?>
+
 <section class="quote<?= !$draft && !$has_img('img.quote') ? ' quote--noimg' : '' ?>">
   <?= ed_img($img['img.quote'], 'img.quote', 'quote-bg', 'm', __('Ảnh nền')) ?>
   <?php $slot = 'quote'; foreach ($pro_parts as $pf) include $pf; ?>
@@ -502,42 +544,7 @@ return ($theme === 'catgiay' && $i === 0) || ($theme === 'songhy' && $i % 6 === 
 </section>
 <?php endif; ?>
 
-<?php if ($rsvp_on): ?>
-<section class="wrap rsvp" id="rsvp">
-  <?php $slot = 'rsvp'; foreach ($pro_parts as $pf) include $pf; ?>
-  <div class="sec-head"><?= ed_text($c, 'c.rsvp_title', 'h2') ?><div class="divider"><span>♥</span></div></div>
-  <?php $answered = $rsvp_inv && $rsvp_inv['status'] !== 'pending'; ?>
-  <form class="paper rsvp-card" method="post" action="<?= base_url('xac-nhan') ?>" data-rsvp-form data-ajax-form novalidate>
-    <?= csrf_field() ?>
-    <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <?php if (!$invite): ?><?= ed_text($c, 'c.rsvp_text', 'p', 'center lead') ?><?php endif; // thiệp riêng: dòng "Lời mời dành cho …" đã đủ ?>
-    <?php if ($invite): ?>
-      <input type="hidden" name="code" value="<?= e($invite['code']) ?>">
-      <p class="rsvp-invitee"><?= e(__('Lời mời dành cho')) ?> <b><?= e($invite['name']) ?></b></p>
-    <?php else: ?>
-      <label><?= e(__('Tên của bạn')) ?><input name="name" maxlength="80" required autocomplete="name" value="<?= e($rsvp_prev ? (string) $rsvp_prev['name'] : '') ?>"></label>
-    <?php endif; ?>
-    <?php // Đã trả lời: một dòng ngắn trong thẻ (trước là một ô riêng phía trên + câu hướng dẫn dài). ?>
-    <p class="rsvp-status" data-rsvp-done role="status"<?= $answered ? '' : ' hidden' ?>><b data-rsvp-done-title><?= $answered ? e($rsvp_inv['status'] === 'yes' ? $v['done_yes'] : $v['done_no']) : '' ?></b><span data-rsvp-done-sub><?= $answered && $rsvp_inv['status'] === 'yes' ? ' · ' . e(__('{n} người', array('n' => (int) $rsvp_inv['guests']))) : '' ?></span></p>
-    <div class="rsvp-choice" role="radiogroup" aria-label="<?= e(__('Có tham dự không?')) ?>">
-      <label><input type="radio" name="attend" value="yes" required <?= $rsvp_inv && $rsvp_inv['status'] === 'yes' ? 'checked' : '' ?>><span>✓ <?= e(__('Sẽ tham dự')) ?></span></label>
-      <label><input type="radio" name="attend" value="no" <?= $rsvp_inv && $rsvp_inv['status'] === 'no' ? 'checked' : '' ?>><span>♡ <?= e(__('Online')) ?></span></label>
-    </div>
-    <?php $g_max = $rsvp_inv && !empty($rsvp_inv['max_guests']) ? max(1, min(20, (int) $rsvp_inv['max_guests'])) : 20; ?>
-    <div class="row2" data-rsvp-yes>
-      <?php if ($g_max > 1): ?>
-      <label><?= e($v['count']) ?><input type="number" name="guests" min="1" max="<?= $g_max ?>" inputmode="numeric" value="<?= $rsvp_inv && $rsvp_inv['guests'] ? min($g_max, (int) $rsvp_inv['guests']) : 1 ?>"></label>
-      <?php else: ?><input type="hidden" name="guests" value="1"><?php endif; ?>
-      <label><?= e(__('Số điện thoại')) ?><input name="phone" inputmode="tel" maxlength="20" autocomplete="tel"></label>
-    </div>
-    <label><?= e(__('Lời chúc gửi cô dâu chú rể')) ?><textarea name="message" rows="3" maxlength="1000"><?= e($rsvp_inv ? (string) $rsvp_inv['message'] : '') ?></textarea></label>
-    <p class="err" data-form-err role="alert" hidden></p>
-    <button class="btn btn-accent" type="submit"><?= e(__('Gửi xác nhận')) ?></button>
-  </form>
-  <div class="paper form-thanks" data-form-thanks role="status" tabindex="-1" hidden></div>
-  <?php if ($cg): ?><div class="cg-door" aria-hidden="true"><?= $cg_scene('door') ?></div><?php endif; ?>
-</section>
-<?php endif; ?>
+<?php if ($theme !== 'catgiay') echo $rsvp_html; ?>
 
 <?php if ($settings['wishes_enabled'] === '1'): ?>
 <section class="wrap wishes" id="loi-chuc">

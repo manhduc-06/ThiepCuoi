@@ -19,11 +19,12 @@
     var s = h ? h.textContent.replace(/\s+/g, ' ').trim() : '';
     return s || fallback;
   };
+  // Thứ tự màn theo thứ tự trong trang (wedding.php: Xác nhận ngay sau Địa điểm/Lịch trình)
   var intro = $('section.intro');
   add(intro, t('Thiệp cưới'), 'a');
   if (intro && $('.main-photo:not(.slot-empty), .pw:not(.slot-empty)', intro)) add(intro, 'Save the date', 'b');
-  [['#couple', 'Hai bên gia đình'], ['#event', 'Lễ cưới'], ['#location', 'Địa điểm'], ['#lich-trinh', 'Lịch trình'], ['section.quote', 'Lời yêu thương'], ['#gallery', 'Album'],
-    ['section.cta', 'Gửi ảnh'], ['#rsvp', 'Xác nhận'], ['#loi-chuc', 'Lời chúc'], ['#mung-cuoi', 'Mừng cưới']].forEach(function (p) {
+  [['#couple', 'Hai bên gia đình'], ['#event', 'Lễ cưới'], ['#location', 'Địa điểm'], ['#lich-trinh', 'Lịch trình'], ['#rsvp', 'Xác nhận'], ['section.quote', 'Lời yêu thương'],
+    ['#gallery', 'Album'], ['section.cta', 'Gửi ảnh'], ['#loi-chuc', 'Lời chúc'], ['#mung-cuoi', 'Mừng cưới']].forEach(function (p) {
     var el = $(p[0]);
     if (p[0] === '#loi-chuc' && el) {             // 2 màn: (a) form gửi lời chúc · (b) đọc lời chúc (chưa có lời nào thì chưa có màn b)
       add(el, t('Gửi lời chúc'), 'a');
@@ -49,12 +50,14 @@
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var edges = function () {}, edgeTop = 0, edgeBottom = 0;   // gán thật ở phần lăn chuột bên dưới
 
+  // Khách mở link riêng đã chạm phong bì rồi: nút ở bìa là "Xem thiệp" thay vì mở lần nữa.
+  var viaCard = !!$('[data-invite-card]');
   var labels = function () {
     var i = cur, first = i === 0, last = i === pages.length - 1;
     btnPrev.hidden = first;
     if (!first) btnPrev.lastElementChild.textContent = pages[i - 1].label;
     bar.classList.toggle('cg-first', first);   // màn 1 = bìa: nút "Mở thiệp" nổi bật
-    btnNext.firstElementChild.textContent = first ? t('Mở thiệp') : (last ? t('Về đầu thiệp') : pages[i + 1].label);
+    btnNext.firstElementChild.textContent = first ? (viaCard ? t('Xem thiệp') : t('Mở thiệp')) : (last ? t('Về đầu thiệp') : pages[i + 1].label);
     count.textContent = (i + 1) + ' / ' + pages.length;
   };
 

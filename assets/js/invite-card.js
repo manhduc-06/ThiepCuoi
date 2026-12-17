@@ -66,7 +66,10 @@
     // Chạm phong bì = đã "mở thiệp" trong phiên: sang trang chính không hiện màn "Mở thiệp" lần 2 (R3-20).
     try { sessionStorage.setItem('wd-cover-seen', '1'); } catch (e) { /* chế độ riêng tư */ }
     root.classList.add('ic-open');   // M1-CARDS-01: thiệp đang mở -> CSS ẩn nút VI|EN nổi (không đè lên thiệp)
+    // Cắt giấy: phong bì mở ra là vào thẳng màn 1 (bìa) của thiệp — bìa đã có tên khách, xác nhận ở màn sau Địa điểm.
+    var straight = root.getAttribute('data-theme') === 'catgiay';
     if (reduced) {
+      if (straight) return close();
       card.classList.add('is-open', 'is-instant');
       q('#ic-name').focus();
       return;
@@ -75,6 +78,7 @@
     setTimeout(function () {
       card.classList.add('is-open');
       card.classList.remove('is-opening');
+      if (straight) { setTimeout(close, 700); return; }   // để khách kịp thấy thiệp bung ra rồi mới mờ dần vào trang
       q('#ic-name').focus({ preventScroll: true });
     }, openMs);
   }
