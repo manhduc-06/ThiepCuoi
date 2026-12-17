@@ -75,10 +75,11 @@
       return;
     }
     card.classList.add('is-opening');
+    // Cắt giấy: giấy vừa rút khỏi phong bì (chưa hiện chữ thiệp) là mờ dần vào bìa.
+    if (straight) { setTimeout(close, Math.min(650, openMs * 0.55)); return; }
     setTimeout(function () {
       card.classList.add('is-open');
       card.classList.remove('is-opening');
-      if (straight) { setTimeout(close, 700); return; }   // để khách kịp thấy thiệp bung ra rồi mới mờ dần vào trang
       q('#ic-name').focus({ preventScroll: true });
     }, openMs);
   }
