@@ -2,8 +2,8 @@
  defined('BASEPATH') OR exit('No direct script access allowed');
 
 /* Giao diện "Cắt giấy" — màn "Địa điểm" bản cho khách xem: mỗi địa điểm là một thẻ tab (Nhà trai / Nhà gái khi mỗi bên một nơi,
-   không thì lấy tên sự kiện), bên trong: thứ – ngày – âm lịch bên trái, giờ thật lớn bên phải, cảnh bàn tiệc, tên nơi + địa chỉ,
-   "Xem đường đi". Ngày giờ đọc từ dòng "Thời gian" khách tự gõ (vd "10 giờ 30, Chủ nhật 24/10/2027"); không đọc ra thì in nguyên văn.
+   không thì lấy tên sự kiện), bên trong: thứ – ngày – âm lịch bên trái, giờ thật lớn bên phải (trùng ngày cưới thì chỉ in giờ —
+   ngày đã có ở màn "Lễ thành hôn"), cảnh bàn tiệc, tên nơi + địa chỉ, "Xem đường đi", "Thêm vào lịch". Ngày giờ đọc từ dòng "Thời gian" khách tự gõ (vd "10 giờ 30, Chủ nhật 24/10/2027"); không đọc ra thì in nguyên văn.
    Khi đang sửa vẫn dùng danh sách thẻ cũ (wedding.php) để sửa trực tiếp được. Không có JS: các địa điểm xếp dọc, ẩn hàng tab. */
 
 $cgv_parse = function ($text) use ($date) {
@@ -46,6 +46,15 @@ $cgv_feast = '<svg class="cg-scene cg-scene-feast" viewBox="0 0 390 190" preserv
 . '<ellipse cx="195" cy="112" rx="99" ry="19" fill="#a3202f"/><ellipse cx="195" cy="110" rx="99" ry="19" fill="#b93445"/>'
 . '<g fill="#f6ecdf" stroke="#e2cdbb" stroke-width="1"><ellipse cx="150" cy="108" rx="15" ry="4.5"/><ellipse cx="240" cy="108" rx="15" ry="4.5"/><ellipse cx="195" cy="118" rx="16" ry="4.8"/><ellipse cx="195" cy="101" rx="12" ry="3.4"/></g></g>'
 . '<path d="M40 186H350" stroke="#e2cdbb" stroke-width="1.5"/></svg>';
+// Nhà gái: bàn thờ gia tiên + bàn tiệc · Nhà trai: cổng rước dâu + mâm quả (ảnh vẽ, assets/img/catgiay/).
+// Hai lớp như cảnh vẽ cũ: lớp sau (.cg-screen) hiện dần, lớp trước (.cg-table) rơi xuống sau.
+// Sự kiện không rõ bên nào (vd tiệc chung ở nhà hàng) thì giữ bàn tiệc vẽ bằng SVG ở trên.
+$cgv_img = function ($name) {
+return '<svg class="cg-scene cg-scene-feast" viewBox="0 0 390 190" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'
+. '<image class="cg-screen" href="' . asset_url('img/catgiay/' . $name . '-lop-sau.webp') . '" width="390" height="190"/>'
+. '<image class="cg-table" href="' . asset_url('img/catgiay/' . $name . '-lop-truoc.webp') . '" width="390" height="190"/></svg>';
+};
+$cgv_art = array('bride' => $cgv_img('nha-gai'), 'groom' => $cgv_img('nha-trai'));
 ?>
 <div class="cg-venue" data-cg-venue>
   <?php if ($cgv_n > 1): ?>
@@ -60,7 +69,8 @@ $cgv_feast = '<svg class="cg-scene cg-scene-feast" viewBox="0 0 390 190" preserv
     $href = $ev['map'] !== '' ? $ev['map'] : ($q !== '' ? 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode($q) : '');
     $ts = $w['iso'] !== '' ? strtotime($w['iso']) : 0;
     $lun = $ts ? trim(str_replace('(Âm lịch)', '', vn_lunar_text($w['iso']))) : '';
-    $show_title = $cgv_by_side || $cgv_n < 2; ?>
+    $show_title = $cgv_by_side || $cgv_n < 2;
+    if ($ts && $w['time'] !== '' && $w['iso'] === $date) { $ts = 0; }   // cùng ngày cưới: màn "Lễ thành hôn" đã ghi ngày + âm lịch -> chỉ in giờ ?>
   <article class="cg-vn<?= $i === $cgv_on ? ' is-on' : '' ?>" id="cg-vn-<?= $i ?>" data-cg-panel<?= $cgv_n > 1 ? ' role="tabpanel" aria-labelledby="cg-tab-' . $i . '"' : '' ?>>
     <h3 class="cg-vn-title<?= $show_title ? '' : ' cg-vn-title--alt' ?>"><?= e($ev['title']) ?></h3>
     <?php if ($ts && $w['time'] !== ''): ?>
@@ -77,7 +87,7 @@ $cgv_feast = '<svg class="cg-scene cg-scene-feast" viewBox="0 0 390 190" preserv
     <div class="cg-vn-when cg-vn-when--solo"><p class="cg-vn-time"><?= e($w['time']) ?></p></div>
     <?php endif; ?>
     <?php if ($w['rest'] !== ''): ?><p class="cg-vn-note"><?= e($w['rest']) ?></p><?php endif; ?>
-    <div class="cg-vn-art"><?= $cgv_feast ?></div>
+    <div class="cg-vn-art"><?= isset($cgv_art[$cgv_sides[$i]]) ? $cgv_art[$cgv_sides[$i]] : $cgv_feast ?></div>
     <?php if (trim($ev['place']) !== ''): ?><p class="cg-vn-place"><?= e($ev['place']) ?></p><?php endif; ?>
     <?php if (trim($ev['address']) !== ''): ?><p class="cg-vn-addr"><?= e($ev['address']) ?></p><?php endif; ?>
     <p class="cg-vn-links">

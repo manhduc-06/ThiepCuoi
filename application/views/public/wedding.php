@@ -401,8 +401,10 @@ if ($music && !$draft && $settings['music_autoplay'] === '1' && empty($invite_ca
         <div><b data-m>0</b><span><?= e(__('Phút')) ?></span></div><div><b data-s>0</b><span><?= e(__('Giây')) ?></span></div>
       </div>
       <div class="btn-row center-row">
-        <?= $ics_btn($ics['main'], __('Thêm vào lịch'), 'btn btn-accent') ?>
-        <a class="btn btn-ghost" href="#location"><?= e(__('Xem địa điểm')) ?></a>
+        <?php /* Cắt giấy: "Thêm vào lịch" đã có theo từng địa điểm ở màn sau (kèm giờ + địa chỉ) — màn này chỉ còn nút sang màn đó. */
+        $cg_ics_later = $cg && !$draft && !empty($ics['events']); ?>
+        <?php if (!$cg_ics_later): ?><?= $ics_btn($ics['main'], __('Thêm vào lịch'), 'btn btn-accent') ?><?php endif; ?>
+        <a class="btn <?= $cg_ics_later ? 'btn-accent' : 'btn-ghost' ?>" href="#location"><?= e(__('Xem địa điểm')) ?></a>
       </div>
     </div>
   </div>
@@ -496,6 +498,7 @@ return ($theme === 'catgiay' && $i === 0) || ($theme === 'songhy' && $i % 6 === 
   <?= ed_text($c, 'c.upload_title', 'h2', 'sec-title') ?>
   <?= ed_text($c, 'c.upload_text', 'p') ?>
   <a class="btn btn-accent" href="<?= base_url('gui-anh') ?>"><?= e(__('Gửi ảnh ngay')) ?></a>
+  <?php if ($cg): ?><div class="cg-cam" aria-hidden="true"><?= $cg_scene('cam') ?></div><?php endif; ?>
 </section>
 <?php endif; ?>
 

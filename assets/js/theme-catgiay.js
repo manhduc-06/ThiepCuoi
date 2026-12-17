@@ -1,10 +1,7 @@
 /* Giao diện "Cắt giấy": lật từng màn như lật thiệp. Mỗi mục của trang là một màn chiếm trọn màn hình; thanh dưới đáy có nút
-   màn trước / màn sau. Lật bằng: nút dưới đáy, vuốt lên/xuống khi đã ở mép màn, lăn chuột khi đã ở mép màn, phím ← →.
-   Màn cao hơn màn hình thì cuộn bình thường bên trong.
-   Tự lật như xem phim: khách để yên vài giây thì màn dài tự trôi xuống hết rồi sang màn kế; chạm / cuộn / gõ phím / rê chuột là dừng,
-   để yên lại thì chạy tiếp. Tới màn cuối thì thôi. Nút ở giữa thanh dưới đáy để tạm dừng / chạy lại (nhớ trong phiên xem).
-   Màn 1 là bìa (không có bìa đỏ riêng): đứng yên tới khi khách bấm "Mở thiệp" — cú chạm đó cũng bật nhạc (music.js).
-   Không tự lật khi: thiệp mời riêng / menu đang mở, đang gõ hoặc đã gõ dở trong form, người dùng bật "giảm chuyển động".
+   màn trước / màn sau. Lật bằng: nút dưới đáy, vuốt ngang trái/phải (điện thoại), vuốt lên/xuống khi đã ở mép màn,
+   lăn chuột khi đã ở mép màn, phím ← →. Màn cao hơn màn hình thì cuộn bình thường bên trong. Không tự lật — khách tự lật.
+   Màn 1 là bìa (không có bìa đỏ riêng): bấm "Mở thiệp" (cú chạm đó cũng bật nhạc — music.js) hoặc vuốt sang.
    Không chạy khi đang sửa (trang soạn cần cuộn liền mạch);
    không có JS thì trang vẫn cuộn dọc như mọi giao diện khác. */
 (function () {
@@ -43,14 +40,13 @@
   bar.className = 'cg-pager';
   bar.setAttribute('aria-label', t('Chuyển màn'));
   bar.innerHTML = '<button type="button" class="cg-pager-prev"><i aria-hidden="true">←</i> <span></span></button>' +
-    '<button type="button" class="cg-pager-n"><i aria-hidden="true"></i><span aria-live="polite"></span></button>' +
+    '<span class="cg-pager-n"><i aria-hidden="true"></i><span aria-live="polite"></span></span>' +
     '<button type="button" class="cg-pager-next"><span></span> <i aria-hidden="true">→</i></button>';
-  var btnPrev = bar.children[0], btnAuto = bar.children[1], count = btnAuto.lastElementChild, btnNext = bar.children[2];
+  var btnPrev = bar.children[0], count = bar.children[1].lastElementChild, btnNext = bar.children[2];
   body.appendChild(bar);
 
-  var opened = false, cur = -1, lockUntil = 0, navBar = $('[data-nav]');
+  var cur = -1, lockUntil = 0, navBar = $('[data-nav]');
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var arm = function () {};                       // gán thật ở phần "Tự lật" bên dưới
   var edges = function () {}, edgeTop = 0, edgeBottom = 0;   // gán thật ở phần lăn chuột bên dưới
 
   var labels = function () {
@@ -95,7 +91,6 @@
     if (!reduced && cur !== -1) p.el.classList.add(dir < 0 ? 'cg-back' : 'cg-fwd');
     if (cur !== -1) { var hint = $('[data-music-hint]'); if (hint) hint.hidden = true; }   // như khi cuộn: khách đã tương tác -> tắt gợi ý nhạc
     cur = i;
-    if (i > 0) opened = true;
     root.classList.toggle('cg-dark', p.el.matches('.quote'));   // ảnh nền tối -> logo + ☰ màu kem
     labels();
     if (p.part === 'b') clampWishes();
@@ -110,7 +105,6 @@
     setTimeout(function () {
       [].forEach.call(p.el.querySelectorAll('.reveal:not(.in)'), function (el) { el.classList.add('in'); });
     }, 60);
-    arm();
   };
   var go = function (dir) { if (Date.now() >= lockUntil) show(cur + dir, dir); };
 
@@ -168,16 +162,25 @@
   var atTop = function () { return window.scrollY <= 1; };
   var atBottom = function () { return window.scrollY + window.innerHeight >= root.scrollHeight - 2; };
 
-  var ty = 0, tx = 0, tTop = false, tBottom = false, tOk = false;
+  // Phần tử tự cuộn ngang (bảng, dải ảnh…) thì vuốt ngang là để cuộn nó, không lật màn.
+  var hScroll = function (el) {
+    for (; el && el !== body; el = el.parentElement) {
+      if (el.scrollWidth > el.clientWidth + 2 && /(auto|scroll)/.test(getComputedStyle(el).overflowX)) return true;
+    }
+    return false;
+  };
+  var ty = 0, tx = 0, tTop = false, tBottom = false, tOk = false, tH = false;
   window.addEventListener('touchstart', function (e) {
     tOk = e.touches.length === 1 && !blocked() && !(e.target.closest && e.target.closest('input, textarea, select, iframe, .cg-pager'));
     if (!tOk) return;
-    ty = e.touches[0].clientY; tx = e.touches[0].clientX; tTop = atTop(); tBottom = atBottom();
+    ty = e.touches[0].clientY; tx = e.touches[0].clientX; tTop = atTop(); tBottom = atBottom(); tH = !hScroll(e.target);
   }, { passive: true });
   window.addEventListener('touchend', function (e) {
     if (!tOk || !e.changedTouches.length) return;
     tOk = false;
     var dy = e.changedTouches[0].clientY - ty, dx = e.changedTouches[0].clientX - tx;
+    // Vuốt ngang (như lật trang sách): trái -> màn sau, phải -> màn trước.
+    if (tH && Math.abs(dx) >= 50 && Math.abs(dx) > Math.abs(dy) * 1.4) { go(dx < 0 ? 1 : -1); return; }
     if (Math.abs(dy) < 56 || Math.abs(dy) < Math.abs(dx) * 1.4) return;
     if (dy < 0 && tBottom) go(1); else if (dy > 0 && tTop) go(-1);
   }, { passive: true });
@@ -214,8 +217,8 @@
     go(e.deltaY > 0 ? 1 : -1);
   }, { passive: false });
 
-  // ── Nhóm tab trong màn ("Địa điểm", "Lịch trình": Nhà trai / Nhà gái). Khi tự lật: xem hết các tab rồi mới sang màn kế. ──
-  var groups = [].map.call(document.querySelectorAll('[data-cg-venue]'), function (box) {
+  // ── Nhóm tab trong màn ("Địa điểm", "Lịch trình": Nhà trai / Nhà gái) ──
+  [].forEach.call(document.querySelectorAll('[data-cg-venue]'), function (box) {
     var tabs = [].slice.call(box.querySelectorAll('[data-cg-tab]')), panels = [].slice.call(box.querySelectorAll('[data-cg-panel]'));
     var g = { box: box, n: tabs.length };
     g.on = function () { for (var i = 0; i < tabs.length; i++) if (tabs[i].classList.contains('is-on')) return i; return 0; };
@@ -241,75 +244,6 @@
     });
     return g;
   });
-  var groupIn = function (el) { for (var i = 0; i < groups.length; i++) if (el.contains(groups[i].box)) return groups[i]; return null; };
-
-  // ── Tự lật như xem phim ──
-  var ss = function (v) {
-    try { if (v === undefined) return sessionStorage.getItem('cg-auto'); sessionStorage.setItem('cg-auto', v); } catch (e) { /* chế độ riêng tư */ }
-    return null;
-  };
-  var DWELL = 6500, DWELL_FORM = 12000, AFTER_DRIFT = 3000, SPEED = 30;   // ms · ms · ms · px/giây
-  var paused = reduced || ss() === '0', timer = 0, raf = 0, pos = 0, last = 0;
-  var dirty = function (el) {                     // khách đã gõ dở gì đó trong màn này -> không lật đi mất
-    return [].some.call(el.querySelectorAll('textarea, input:not([type="hidden"]):not([type="radio"]):not([type="checkbox"]):not(.hp)'),
-      function (f) { return f.value !== f.defaultValue; });
-  };
-  var stopDrift = function () { if (raf) { cancelAnimationFrame(raf); raf = 0; root.style.scrollBehavior = ''; } };
-  var step = function (now) {
-    if (blocked() || Math.abs(window.scrollY - pos) > 40) { stopDrift(); return arm(); }   // khách tự cuộn -> nhường lại
-    pos += Math.min(now - last, 100) / 1000 * SPEED;
-    last = now;
-    window.scrollTo(0, pos);
-    if (atBottom()) { stopDrift(); return arm(AFTER_DRIFT); }
-    raf = requestAnimationFrame(step);
-  };
-  var tick = function () {
-    if (document.hidden || blocked() || dirty(pages[cur].el)) return arm();
-    // Chỉ trôi khi phần còn khuất đủ dài; dư chút "chân" (≤ 1/5 màn) thì lật luôn, khỏi bò chậm rồi chờ thêm.
-    var rest = root.scrollHeight - window.scrollY - window.innerHeight;
-    if (rest > Math.max(120, window.innerHeight * 0.2)) {
-      root.style.scrollBehavior = 'auto';
-      pos = window.scrollY; last = performance.now();
-      raf = requestAnimationFrame(step);
-      return;
-    }
-    var g = groupIn(pages[cur].el);
-    if (g && g.on() < g.n - 1) { g.set(g.on() + 1); return arm(); }
-    lockUntil = 0;
-    go(1);
-  };
-  arm = function (ms) {
-    clearTimeout(timer);
-    bar.classList.remove('cg-run');
-    if (paused || cur === pages.length - 1 || (cur === 0 && !opened)) return;   // bìa: chờ khách bấm "Mở thiệp"
-    ms = ms || (pages[cur].el.matches('#rsvp, #loi-chuc, #mung-cuoi') ? DWELL_FORM : DWELL);
-    bar.style.setProperty('--cg-dwell', ms + 'ms');
-    void bar.offsetWidth;                         // vạch đếm chạy lại từ đầu
-    bar.classList.add('cg-run');
-    timer = setTimeout(tick, ms);
-  };
-  var poke = function () { stopDrift(); arm(); };
-  var paint = function () {
-    bar.classList.toggle('cg-paused', paused);
-    btnAuto.setAttribute('aria-pressed', paused ? 'false' : 'true');
-    btnAuto.title = paused ? t('Tự lật màn') : t('Tạm dừng tự lật');
-    btnAuto.setAttribute('aria-label', btnAuto.title);
-  };
-  if (reduced) btnAuto.disabled = true;
-  btnAuto.addEventListener('click', function () { paused = !paused; ss(paused ? '0' : '1'); paint(); poke(); });
-  ['touchstart', 'pointerdown', 'wheel', 'keydown'].forEach(function (ev) {
-    window.addEventListener(ev, poke, { passive: true, capture: true });
-  });
-  // Chrome tự bắn mousemove khi trang cuộn dưới con trỏ đứng yên -> chỉ tính khi con trỏ thật sự dời chỗ.
-  var mx = -1, my = -1;
-  window.addEventListener('mousemove', function (e) {
-    if (Math.abs(e.screenX - mx) + Math.abs(e.screenY - my) < 4) return;
-    mx = e.screenX; my = e.screenY;
-    poke();
-  }, { passive: true });
-  document.addEventListener('visibilitychange', poke);
-  paint();
-  arm();
 
   window.addEventListener('keydown', function (e) {
     if (blocked() || e.altKey || e.ctrlKey || e.metaKey) return;

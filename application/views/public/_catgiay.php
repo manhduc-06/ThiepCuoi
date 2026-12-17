@@ -2,8 +2,8 @@
  defined('BASEPATH') OR exit('No direct script access allowed');
 
 /* Giao diện "Cắt giấy" (catgiay): bộ hình minh hoạ kiểu tranh cắt giấy — mái ngói đao cong, cửa sổ hồi văn,
-   cô dâu chú rể Việt phục (ảnh assets/img/catgiay/), đôn đỏ. Cảnh dựng bằng SVG, chỉ nạp khi trang đang dùng giao diện này hoặc đang sửa.
-   $cg_scene('hero' | 'walk' | 'door' | 'bow') trả về một cảnh ghép sẵn; $cg_gate là mái cổng đặt trên khung lời chúc. */
+   cô dâu chú rể Việt phục và các cảnh (ảnh vẽ nhiều lớp, assets/img/catgiay/) ghép trong SVG để chạy chuyển động; chỉ nạp khi trang đang dùng giao diện này hoặc đang sửa.
+   $cg_scene('hero' | 'walk' | 'door' | 'bow' | 'cam') trả về một cảnh ghép sẵn; $cg_gate là mái cổng đặt trên khung lời chúc. */
 
 $cg_red = '#a3202f'; $cg_dark = '#861726'; $cg_light = '#b93445';
 $cg_cream = '#f6ecdf'; $cg_shade = '#e2cdbb'; $cg_skin = '#f0d3bf'; $cg_hair = '#2b1114';
@@ -39,11 +39,6 @@ $cg_roof_body = 'M40 106C24 106 12 99 3 82C22 91 40 88 56 70C74 50 96 40 120 38H
         <path d="M2 20H20V2M40 2V20H58M58 40H40V58M20 58V40H2M11 20V40M49 20V40M20 11H40M20 49H40"/>
       </g>
     </symbol>
-    <symbol id="cg-stool" viewBox="0 0 70 60">
-      <path d="M14 30 8 59h7l6-23h28l6 23h7L56 30Z" fill="<?= $cg_dark ?>"/>
-      <path d="M6 14C6 5 64 5 64 14L67 33C59 30 56 39 48 35 42 32 40 41 35 37 30 41 28 32 22 35 14 39 11 30 3 33Z" fill="<?= $cg_red ?>"/>
-      <ellipse cx="35" cy="13" rx="29" ry="7.5" fill="<?= $cg_light ?>"/>
-    </symbol>
     <!-- Chú rể: áo dài ngũ thân đỏ đô hoạ tiết chữ Thọ, khăn xếp — nhìn sang trái. -->
     <symbol id="cg-groom" viewBox="0 0 120 270"><image href="<?= asset_url('img/catgiay/chu-re.webp') ?>" width="120" height="270"/></symbol>
     <!-- Cô dâu: áo dài đỏ khoác áo the vàng, khăn vấn, cầm quạt — nhìn sang phải. -->
@@ -56,44 +51,71 @@ return '<g' . ($cls !== '' ? ' class="' . $cls . '"' : '') . '><use href="#' . $
 . ($flip ? ' transform="translate(' . (2 * $x + $w) . ' 0) scale(-1 1)"' : '')
 . ' x="' . $x . '" y="' . $y . '" width="' . $w . '" height="' . $h . '"/></g>';
 };
-// Vách + cột + cửa sổ hồi văn dưới mái. $x = mép trái vách, $side = 'l' (cột bên phải vách) | 'r' (cột bên trái vách).
-$cg_wall = function ($x, $y, $h, $side) use ($cg_dark, $cg_red) {
-$post = $side === 'l' ? $x + 62 : $x - 8;
-return '<rect x="' . $x . '" y="' . $y . '" width="62" height="' . $h . '" fill="#f1e2d5"/>'
-. '<rect x="' . $post . '" y="' . $y . '" width="8" height="' . $h . '" fill="' . $cg_dark . '"/>'
-. '<svg x="' . ($x + 11) . '" y="' . ($y + 26) . '" width="40" height="40" viewBox="0 0 60 60" color="' . $cg_red . '"><use href="#cg-lattice"/></svg>';
+// Lớp ảnh vẽ (assets/img/catgiay/*.webp) phủ trọn khung cảnh. $h = chiều cao khung (viewBox rộng 390).
+$cg_img = function ($file, $h, $cls = '', $attr = '') {
+return '<image' . ($cls !== '' ? ' class="' . $cls . '"' : '') . ' href="' . asset_url('img/catgiay/' . $file . '.webp') . '" width="390" height="' . $h . '"' . $attr . '/>';
+};
+// Đèn lồng / cành: cả khung là một lớp, xoay quanh điểm treo ($px, $py theo toạ độ khung); $k < 1 thì thu nhỏ quanh điểm treo.
+$cg_hang = function ($file, $h, $px, $py, $cls, $k = 1) use ($cg_img) {
+$t = $k != 1 ? ' transform="translate(' . $px . ' ' . $py . ') scale(' . $k . ') translate(' . (-$px) . ' ' . (-$py) . ')"' : '';
+return '<g class="' . $cls . '" style="transform-origin:' . $px . 'px ' . $py . 'px">' . $cg_img($file, $h, '', $t) . '</g>';
+};
+// Cánh hoa đào rơi: $n cánh, mỗi cánh một nhịp / chỗ bắt đầu riêng.
+$cg_petals = function ($h, $n) {
+$o = '<g class="cg-petals">';
+for ($i = 0; $i < $n; $i++) {
+$x = 20 + ($i * 67) % 350; $sz = 7 + ($i * 5) % 6;
+$o .= '<image class="cg-petal" href="' . asset_url('img/catgiay/hoa.webp') . '" x="' . $x . '" y="-14" width="' . $sz . '" height="' . $sz . '"'
+. ' style="--fall:' . ($h + 30) . 'px;--dx:' . ((($i % 3) - 1) * 34) . 'px;animation-duration:' . (8 + ($i * 1.7) % 5) . 's;animation-delay:' . (1.6 + $i * 1.3) . 's"/>';
+}
+return $o . '</g>';
 };
 // Chú rể cao hơn cô dâu một chút: phóng 8%, giữ nguyên chân và tâm ngang.
 $cg_groom = function ($x, $y, $w, $h, $cls = '', $flip = FALSE) use ($cg_use) {
 $h2 = round($h * 1.08); $w2 = round($w * 1.08);
 return $cg_use('cg-groom', $x - ($w2 - $w) / 2, $y + $h - $h2, $w2, $h2, $cls, $flip);
 };
-$cg_scene = function ($name) use ($cg_use, $cg_groom, $cg_wall, $cg_dark, $cg_red, $cg_cream, $cg_shade) {
+$cg_scene = function ($name) use ($cg_use, $cg_groom, $cg_img, $cg_hang, $cg_petals) {
 $o = '';
 if ($name === 'hero') {
+// Hiên nhà ngói + cửa bức bàn, cành đào, 2 đèn lồng, đôn sứ + chậu hoa + nền gạch; cô dâu chú rể đi từ hai bên vào giữa.
 $o = '<svg class="cg-scene cg-scene-hero" viewBox="0 0 390 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true">'
-. '<g class="cg-house">' . $cg_wall(0, 104, 162, 'l') . $cg_use('cg-roof', -240, 0, 400, 130) . '</g>'
-. $cg_use('cg-stool', 16, 212, 64, 55, 'cg-st') . $cg_use('cg-stool', 312, 212, 64, 55, 'cg-st')
+. $cg_img('bia-sau', 300, 'cg-house')
+. $cg_hang('bia-dao', 300, 0, 30, 'cg-branch')
+. $cg_hang('bia-den-trai', 300, 40, 0, 'cg-lamp2') . $cg_hang('bia-den-phai', 300, 350, 0, 'cg-lamp2 cg-lamp2--b')
+. $cg_img('bia-truoc', 300, 'cg-st')
 . $cg_use('cg-bride', 84, 60, 116, 208, 'cg-b') . $cg_groom(198, 56, 94, 212, 'cg-g')
-. '<path d="M20 264H370L390 300H0Z" fill="' . $cg_cream . '"/><path d="M20 264H370" stroke="' . $cg_shade . '" stroke-width="1.5"/>'
-. '<path d="M42 282H348M42 277v10M348 277v10" stroke="' . $cg_shade . '" stroke-width="1.2" fill="none"/></svg>';
+. $cg_petals(300, 6) . '</svg>';
 } elseif ($name === 'walk') {
+// Cổng nhà trai bên phải, lối gạch + hoa; đôi uyên ương dắt tay bước về phía cổng.
 $o = '<svg class="cg-scene cg-scene-walk" viewBox="0 0 390 250" preserveAspectRatio="xMidYMax meet" aria-hidden="true">'
-. '<g class="cg-house">' . $cg_wall(328, 104, 124, 'r') . $cg_use('cg-roof', 222, 0, 400, 130) . '</g>'
-. '<path d="M0 232H250l16-12H390v30H0Z" fill="' . $cg_dark . '"/><path d="M0 228H248l16-12H390" stroke="' . $cg_red . '" stroke-width="3" fill="none"/>'
+. $cg_img('le-sau', 250, 'cg-house')
+. $cg_hang('le-den', 250, 290, 0, 'cg-lamp2', .62)
+. $cg_img('le-truoc', 250, 'cg-ground')
 . '<g class="cg-pair">' . $cg_use('cg-bride', 70, 46, 104, 187) . $cg_groom(158, 40, 84, 189, '', TRUE) . '</g></svg>';
 } elseif ($name === 'door') {
+// Trước cửa nhà: lòng cửa sáng vàng, 2 cánh cửa gỗ (hé mở khi vào màn, mở hẳn khi khách đã xác nhận), đèn lồng, bậc thềm.
+// Hai cánh vẽ to hơn khung cửa -> thu 0.56 và đặt vào lòng cửa (toạ độ theo ảnh gốc 1248×800).
+$leaf = function ($file, $cls, $hx) {
+return '<g class="' . $cls . '" style="transform-origin:' . $hx . 'px 345px"><image href="' . asset_url('img/catgiay/' . $file . '.webp') . '" width="1248" height="800" transform="translate(519.6 273.3) scale(.56)"/></g>';
+};
 $o = '<svg class="cg-scene cg-scene-door" viewBox="0 0 390 250" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">'
-. '<g class="cg-house">' . $cg_wall(318, 110, 124, 'r') . $cg_use('cg-roof', 212, 6, 400, 130) . '</g>'
-. '<g class="cg-lamp"><svg x="222" y="100" width="44" height="88" viewBox="0 0 60 120"><use href="#d-lantern"/></svg></g>'
-. $cg_use('cg-bride', 44, 60, 98, 176, 'cg-b') . $cg_groom(150, 56, 80, 180, 'cg-g')
-. '<path d="M0 236H390v14H0Z" fill="' . $cg_dark . '"/><path d="M0 233H390" stroke="' . $cg_red . '" stroke-width="3"/></svg>';
+. '<g class="cg-house">' . $cg_img('cua-sau', 250)
+. '<svg class="cg-doors" viewBox="0 0 1248 800" width="390" height="250">' . $leaf('cua-trai', 'cg-door-l', 901) . $leaf('cua-phai', 'cg-door-r', 1129) . '</svg></g>'
+. $cg_hang('cua-den', 250, 248, 0, 'cg-lamp2', .55)
+. $cg_img('cua-truoc', 250, 'cg-ground')
+. $cg_use('cg-bride', 44, 60, 98, 176, 'cg-b') . $cg_groom(150, 56, 80, 180, 'cg-g') . '</svg>';
 } elseif ($name === 'bow') {
+// Màn cảm ơn: cổng nguyệt môn có trúc + đào phía sau, hai người đứng giữa, cánh đào rơi.
 $o = '<svg class="cg-scene cg-scene-bow" viewBox="0 0 390 230" preserveAspectRatio="xMidYMax meet" aria-hidden="true">'
-. '<svg x="286" y="96" width="34" height="34" viewBox="0 0 60 60" color="' . $cg_shade . '"><use href="#cg-lattice"/></svg>'
-. '<svg x="70" y="96" width="34" height="34" viewBox="0 0 60 60" color="' . $cg_shade . '"><use href="#cg-lattice"/></svg>'
+. $cg_img('camon-sau', 230, 'cg-house')
 . $cg_use('cg-bride', 100, 22, 106, 190, 'cg-b') . $cg_groom(196, 18, 86, 194, 'cg-g')
-. '<path d="M70 214H320M88 221H302" stroke="' . $cg_shade . '" stroke-width="1.5"/></svg>';
+. $cg_petals(230, 5) . '</svg>';
+} elseif ($name === 'cam') {
+// Màn "Gửi ảnh": máy ảnh gỗ trên giá + dây phơi ảnh; đèn flash loé một lần.
+$o = '<svg class="cg-scene cg-scene-cam" viewBox="95 12 200 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'
+. $cg_img('guianh', 225, 'cg-cam-art')
+. '<g class="cg-flash" style="transform-origin:195px 83px">' . $cg_img('guianh-flash', 225) . '</g></svg>';
 }
 return $o;
 };
