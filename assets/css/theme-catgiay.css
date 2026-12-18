@@ -425,12 +425,15 @@ html[data-theme="catgiay"] body.wd .countdown b { font: 400 2rem/1.1 var(--f-hea
   html.cg-paged .cg-pager.cg-first { grid-template-columns: minmax(0, 1fr); }
   html.cg-paged .cg-pager.cg-first :is(.cg-pager-prev, .cg-pager-n) { display: none; }
   html.cg-paged .cg-pager.cg-first .cg-pager-next { justify-self: center; justify-content: center; gap: 10px; min-width: 200px; min-height: 42px; padding: 0 26px;
-    border-radius: 3px; background: var(--accent); color: #fbf1e4 !important; font: 400 .95rem var(--f-ui); letter-spacing: .2em; text-transform: uppercase;
+    border-radius: 3px; background: var(--accent); color: #fff !important; font: 500 .95rem var(--f-ui); letter-spacing: .16em; text-transform: uppercase;
+    -webkit-font-smoothing: antialiased;
     box-shadow: 0 8px 20px -10px rgba(94, 18, 28, .8); animation: cg-open-pulse 2.4s ease-in-out 1.5s infinite; }
   html.cg-paged .cg-pager.cg-first .cg-pager-next span { text-decoration: none; }
   html.cg-paged .cg-pager.cg-first .cg-pager-next i { font-size: 0; }
   html.cg-paged .cg-pager.cg-first .cg-pager-next i::before { content: "♫"; font-size: 1rem; }
-  @keyframes cg-open-pulse { 0%, 100% { transform: none; } 50% { transform: scale(1.04); } }
+  /* Nhịp gọi bấm bằng vầng sáng quanh nút, không phóng to (phóng to làm chữ mờ trên điện thoại). */
+  @keyframes cg-open-pulse { 0%, 100% { box-shadow: 0 8px 20px -10px rgba(94, 18, 28, .8), 0 0 0 0 rgba(163, 32, 47, .45); }
+    60% { box-shadow: 0 8px 20px -10px rgba(94, 18, 28, .8), 0 0 0 9px rgba(163, 32, 47, 0); } }
   @media (prefers-reduced-motion: reduce) { html.cg-paged .cg-pager.cg-first .cg-pager-next { animation: none; } }
   html.cg-paged .cg-pager button:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
   html.cg-paged .cg-pager .cg-pager-n { gap: 8px; padding: 0 8px; font: 400 .875rem var(--f-head); letter-spacing: .14em; color: var(--muted); white-space: nowrap; }
