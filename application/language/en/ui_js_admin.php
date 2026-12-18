@@ -83,4 +83,9 @@ return array(
 	'Bài "{name}" nặng {mb} MB — tối đa 20 MB.' => '"{name}" is {mb} MB — the limit is 20 MB.',
 	'Tải mã QR' => 'Download QR code',
 	'Đóng' => 'Close',
+	'Đã tải ảnh thiệp về máy — gửi ảnh rồi gửi kèm link.' => 'Card image downloaded — send the image, then the link.',
+	'Đã chép ảnh ✓' => 'Image copied ✓',
+	'Đã chép ảnh thiệp — dán (Ctrl+V) vào Zalo, rồi bấm "Sao chép link" để gửi kèm link.' => 'Card image copied — paste it (Ctrl+V) into your chat, then press "Copy link" to send the link too.',
+	'Đã tải ảnh thiệp về máy.' => 'Card image downloaded.',
+	'Chưa tạo được ảnh thiệp, thử lại giúp mình.' => 'Could not create the card image, please try again.',
 );

@@ -75,6 +75,7 @@ $this->render('admin/guests', array(
 'form_back' => is_array($_vl0yhe2) ? $_vl0yhe2 : NULL,
 'back_link' => is_array($_vbfya5t) ? $_vbfya5t : NULL,
 'bulk_max' => Invite_model::BULK_MAX,
+'cg_card' => $this->cg_card(),
 ));
 }
 
@@ -123,6 +124,31 @@ return $_v0inkq9($_vujz7bi);
 
 
 
+
+// Giao diện Cắt giấy: dữ liệu để vẽ "Ảnh thiệp" (bìa có tên khách) ngay trên trình duyệt — guests/card-image.js.
+private function cg_card()
+{
+$c = $this->content_model;
+if ($c->theme() !== 'catgiay') {
+return NULL;
+}
+$this->load->helper('lunar');
+$d = $c->get('wedding_date'); $t = $c->get('wedding_time');
+$img = array();
+foreach (array('bia-sau', 'bia-dao', 'bia-den-trai', 'bia-den-phai', 'bia-truoc', 'co-dau', 'chu-re', 'hoa') as $f) {
+$img[$f] = asset_url('img/catgiay/' . $f . '.webp');
+}
+return array(
+'eyebrow' => $c->text('c.hero_eyebrow'),
+'groom' => $c->text('groom_name'),
+'bride' => $c->text('bride_name'),
+'date' => $d ? vn_date($d) . ($t ? ' · ' . fmt_time($t) : '') : '',
+'lunar' => $d ? vn_lunar_text($d) : '',
+'greet' => __('Trân trọng kính mời'),
+'sub' => __('Đến chung vui cùng gia đình trong ngày trọng đại này'),
+'img' => $img,
+);
+}
 
 private function guest_facing()
 {

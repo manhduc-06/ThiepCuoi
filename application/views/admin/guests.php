@@ -94,6 +94,7 @@ return '<li class="sal-row" data-sal-row>'
 ?>
 <datalist id="sal-list"><?php foreach ($sal_list as $it): ?><option value="<?= e($it['s']) ?>"><?php endforeach; ?></datalist>
 <script type="application/json" id="sal-data"><?= $sal_json ?></script>
+<?php if (!empty($cg_card)): ?><script type="application/json" id="cg-card-data"><?= json_encode($cg_card, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script><?php endif; ?>
 
 <div class="panel-head">
   <h1 class="adm-title"><?= e(__('Khách mời & thiệp mời')) ?></h1>
@@ -324,6 +325,7 @@ else { $st = array('none', $is_inv ? __('Chưa mở') : __('Chưa trả lời'))
         <div class="guest-send">
           <button class="btn btn-accent btn-sm btn-share" type="button" data-share="<?= e($link) ?>" data-share-text="<?= e($msg) ?>" data-share-title="<?= e(__('Gửi thiệp cho {name}', array('name' => $gname))) ?>"><?= e(__('Gửi thiệp')) ?></button>
           <button class="btn btn-ghost btn-sm" type="button" data-copy-text="<?= e($link) ?>"><?= e(__('Sao chép link')) ?></button>
+          <?php if (!empty($cg_card)): ?><button class="btn btn-ghost btn-sm" type="button" data-card-img="<?= e($gname) ?>" data-card-file="<?= e($g['slug'] ?: $g['code']) ?>" data-share-text="<?= e($msg) ?>" data-share-url="<?= e($link) ?>"><?= e(__('Ảnh thiệp')) ?></button><?php endif; ?>
           <button class="btn btn-ghost btn-sm" type="button" data-qr-modal="<?= e($link) ?>" data-qr-name="<?= e($gname) ?>" data-qr-file="<?= e($g['slug']) ?>"><?= e(__('Mã QR')) ?></button>
         </div>
       <?php endif; ?>
@@ -356,3 +358,4 @@ sort($nums);
 <?php endif; ?>
 <script src="<?= asset_url('js/vendor/qrcode.js') ?>"></script>
 <script src="<?= asset_url('js/guests.js') ?>" defer></script>
+<?php if (!empty($cg_card)): ?><script src="<?= asset_url('js/card-image.js') ?>" defer></script><?php endif; ?>

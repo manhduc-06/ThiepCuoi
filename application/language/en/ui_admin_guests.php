@@ -243,4 +243,5 @@ return array(
 	'Khách chưa xem được trang.' => 'Guests can’t see your page yet.',
 	'Khách mở link (kể cả link thiệp riêng) đang thấy “Trang cưới đang được chuẩn bị”. Bạn đăng nhập nên vẫn thấy đầy đủ.' => 'Guests opening a link (including personal invitation links) see “The wedding page is being prepared”. You see everything because you are signed in.',
 	'rồi bấm “Cho khách xem” trên thanh công cụ.' => 'then press “Show guests” on the toolbar.',
+	'Ảnh thiệp' => 'Card image',
 );
