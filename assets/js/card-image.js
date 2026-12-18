@@ -123,11 +123,14 @@
       var by = y;
       var lines = [];
       y += 34 + 14.4;
-      var gs = fit(ctx, name, 'italic 400', 40, W - 40);
-      ctx.font = 'italic 400 ' + gs + 'px ' + FONT;
+      // Tên ngắn (≤ 14 ký tự) viết thư pháp như trên bìa (.cg-invite b.cg-script); tên dài giữ chữ nghiêng.
+      var script = Array.from(name).length <= 14;
+      var gStyle = script ? '400' : 'italic 400', gFam = script ? SCRIPT : FONT, gLh = script ? 1.3 : 1.2;
+      var gs = fit(ctx, name, gStyle, script ? 48 : 40, W - 40, gFam);
+      ctx.font = gStyle + ' ' + gs + 'px ' + gFam;
       lines = wrap(ctx, name, W - 40);
       var ny = y + 6;
-      y = ny + lines.length * gs * 1.2;
+      y = ny + lines.length * gs * gLh;
       ctx.font = 'italic 400 16.3px ' + FONT;
       var sub = D.sub ? wrap(ctx, D.sub, W - 40) : [];
       var subY = y + 10;
@@ -137,9 +140,9 @@
         g.addColorStop(0, '#8f1b2a'); g.addColorStop(1, '#6a141f');
         ctx.fillStyle = g; ctx.fillRect(0, by, W, y - by);
         ctx.fillStyle = '#ecd2c0'; ctx.font = '400 14.4px ' + FONT;
-        spaced(ctx, D.greet.toUpperCase(), cx, by + 34 + 12, 14.4 * .3);
-        ctx.fillStyle = '#fbf1e4'; ctx.font = 'italic 400 ' + gs + 'px ' + FONT;
-        lines.forEach(function (l, i) { ctx.fillText(l, cx, ny + (i + 1) * gs * 1.2 - gs * .3); });
+        spaced(ctx, D.greet.toUpperCase(), cx, by + 34 + 12, 14.4 * .16);
+        ctx.fillStyle = '#fbf1e4'; ctx.font = gStyle + ' ' + gs + 'px ' + gFam;
+        lines.forEach(function (l, i) { ctx.fillText(l, cx, ny + (i + 1) * gs * gLh - gs * (script ? .4 : .3)); });
         ctx.fillStyle = '#ecd2c0'; ctx.font = 'italic 400 16.3px ' + FONT;
         sub.forEach(function (l, i) { ctx.fillText(l, cx, subY + (i + 1) * 24.5 - 6); });
       }

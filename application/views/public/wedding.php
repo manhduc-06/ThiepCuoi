@@ -348,7 +348,7 @@ if ($music && !$draft && $settings['music_autoplay'] === '1' && empty($invite_ca
   </div>
   <?php if ($cg): ?>
   <div class="cg-hero" aria-hidden="true"><?= $cg_scene('hero') ?></div>
-  <div class="cg-invite"><p><?= e(__('Trân trọng kính mời')) ?></p><b><?= e($invite ? $invite['name'] : __('Quý khách')) ?></b><span><?= e(__('Đến chung vui cùng gia đình trong ngày trọng đại này')) ?></span></div>
+  <div class="cg-invite"><p><?= e(__('Trân trọng kính mời')) ?></p><?php $cg_guest = $invite ? $invite['name'] : __('Quý khách'); ?><b<?= mb_strlen($cg_guest) <= 14 ? ' class="cg-script"' : '' ?>><?= e($cg_guest) ?></b><span><?= e(__('Đến chung vui cùng gia đình trong ngày trọng đại này')) ?></span></div>
   <?php endif; ?>
 </section>
 
