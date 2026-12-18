@@ -54,12 +54,16 @@
 [data-theme="catgiay"] .intro { display: grid; grid-template-columns: minmax(0, 1fr); padding: 0; background: none; }
 [data-theme="catgiay"] .save-card.paper { order: 1; width: auto; margin: 0; padding: 86px 20px 0; box-shadow: none; text-align: center; }
 [data-theme="catgiay"].js-reveal .save-card.reveal { opacity: 1; transform: none; }
-[data-theme="catgiay"] .save-card .eyebrow { margin: 0 0 18px; font: 400 .9rem var(--f-head); letter-spacing: .34em; text-transform: uppercase; color: var(--accent-2); animation: t-fade 1.4s ease both .2s; }
-[data-theme="catgiay"] .names { display: block; margin: 0; font-weight: 400; color: var(--accent); line-height: 1.14; animation: cg-rise 1.4s cubic-bezier(.2, .7, .2, 1) both .35s; }
+[data-theme="catgiay"] .save-card .eyebrow { margin: 0 0 14px; font: 400 .9rem var(--f-head); letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); animation: t-fade 1.4s ease both .2s; }
+/* Bìa: tên viết thư pháp (Pinyon Script) + "&" vàng; dưới dòng chữ nhỏ có nét gạch + bông hoa. Ảnh thiệp (js/card-image.js) vẽ y như vậy. */
+[data-theme="catgiay"] .save-card .eyebrow::after { content: ""; display: block; width: 122px; height: 12px; margin: 12px auto 0;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 122 12'><path d='M0 6h46M76 6h46' stroke='%23c9a96b'/><g fill='%23b8924f' transform='translate(61 6)'><circle r='1.6'/><g id='p'><ellipse cy='-3.4' rx='1.7' ry='2.6'/></g><use href='%23p' transform='rotate(72)'/><use href='%23p' transform='rotate(144)'/><use href='%23p' transform='rotate(216)'/><use href='%23p' transform='rotate(288)'/></g></svg>") center / contain no-repeat; }
+[data-theme="catgiay"] .names { display: block; margin: 0; font-family: "Pinyon Script", var(--f-name); font-size: clamp(2.6rem, 12vw, 3.5rem); font-weight: 400; color: var(--accent); line-height: 1.25; animation: cg-rise 1.4s cubic-bezier(.2, .7, .2, 1) both .35s; }
 [data-theme="catgiay"] .names .name { display: block; overflow-wrap: anywhere; }
-[data-theme="catgiay"] .names .amp, [data-theme="catgiay"] .invitee { display: none; }
-[data-theme="catgiay"] .names--long { font-size: clamp(2rem, 9vw, 2.7rem); }
-[data-theme="catgiay"] .names--xl { font-size: clamp(1.6rem, 7vw, 2.1rem); }
+[data-theme="catgiay"] .names .amp { display: block; margin: 0; font: 400 .6em/.9 "Great Vibes", var(--f-name); color: #b8924f; }
+[data-theme="catgiay"] .invitee { display: none; }
+[data-theme="catgiay"] .names--long { font-size: clamp(2.1rem, 9.6vw, 2.8rem); }
+[data-theme="catgiay"] .names--xl { font-size: clamp(1.7rem, 7.6vw, 2.2rem); }
 [data-theme="catgiay"] .save-card .date { margin-top: 16px; font: 400 .92rem var(--f-head); letter-spacing: .2em; text-transform: uppercase; color: var(--ink); animation: t-fade 1.4s ease both .7s; }
 [data-theme="catgiay"] .save-card .lunar { font-size: .95rem; }
 [data-theme="catgiay"] .save-card .divider { display: none; }
@@ -349,7 +353,7 @@ html[data-theme="catgiay"] body.wd .countdown b { font: 400 2rem/1.1 var(--f-hea
   /* Màn hình thấp (iPhone SE, máy Android nhỏ, Safari còn thanh địa chỉ): bớt chữ phụ, thu cảnh. */
   @media (max-height: 620px) {
     html.cg-paged .intro[data-cg-part="a"] .cg-hero { min-height: 70px; }
-    html.cg-paged .intro[data-cg-part="a"] .save-card .names { font-size: clamp(2rem, 8svh, 2.6rem); }
+    html.cg-paged .intro[data-cg-part="a"] .save-card .names { font-size: clamp(2.1rem, 8.4svh, 2.7rem); }
     html.cg-paged .intro[data-cg-part="a"] .cg-invite span { font-size: .95rem; }
     html.cg-paged .couple.cg-on { --cg-por: 104px; }
     html.cg-paged .event.cg-on .event-card .lead { display: none; }
@@ -383,8 +387,10 @@ html[data-theme="catgiay"] body.wd .countdown b { font: 400 2rem/1.1 var(--f-hea
   }
   /* iPhone SE đời đầu (320×568). */
   @media (max-height: 600px) and (max-width: 400px) {
-    html.cg-paged .intro[data-cg-part="a"] .save-card .names { font-size: 2.1rem; }
+    html.cg-paged .intro[data-cg-part="a"] .save-card .names { font-size: 2.2rem; }
     html.cg-paged .intro[data-cg-part="a"] .save-card .eyebrow { font-size: .74rem; letter-spacing: .06em; }
+    html.cg-paged .intro[data-cg-part="a"] .save-card .eyebrow::after { margin-top: 6px; }
+    html.cg-paged .intro[data-cg-part="a"] .save-card .names .amp { display: none; }
     html.cg-paged .intro[data-cg-part="a"] .cg-invite { padding-block: 12px; }
     html.cg-paged .couple.cg-on { --cg-por: 88px; padding-bottom: 6px; }
     html.cg-paged .couple.cg-on .sec-head { margin-bottom: 12px; }

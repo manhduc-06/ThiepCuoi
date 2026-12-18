@@ -13,6 +13,7 @@
   var toast = function (m, t) { if (window.AC && AC.toast) AC.toast(m, t); };
 
   var W = 390, K = 3, FONT = '"Noto Serif Display", "Cormorant Garamond", Georgia, serif';
+  var SCRIPT = '"Pinyon Script", ' + FONT, AMP = '"Great Vibes", ' + FONT;
   var imgs = {}, ready = null, isReady = false;
   var load = function () {
     if (ready) return ready;
@@ -28,6 +29,8 @@
     if (document.fonts && document.fonts.load) {
       ps.push(document.fonts.load('400 40px "Noto Serif Display"', sample + sample.toLowerCase()).catch(function () {}));
       ps.push(document.fonts.load('italic 400 40px "Noto Serif Display"', sample + sample.toLowerCase()).catch(function () {}));
+      ps.push(document.fonts.load('400 40px "Pinyon Script"', sample + sample.toLowerCase()).catch(function () {}));
+      ps.push(document.fonts.load('400 40px "Great Vibes"', '&').catch(function () {}));
     }
     ready = Promise.all(ps).then(function () { isReady = true; });
     return ready;
@@ -54,8 +57,8 @@
     return lines;
   };
   // Cỡ chữ lớn nhất (≤ size) để s vừa max.
-  var fit = function (ctx, s, style, size, max) {
-    for (; size > 14; size -= 1) { ctx.font = style + ' ' + size + 'px ' + FONT; if (ctx.measureText(s).width <= max) break; }
+  var fit = function (ctx, s, style, size, max, fam) {
+    for (; size > 14; size -= 1) { ctx.font = style + ' ' + size + 'px ' + (fam || FONT); if (ctx.measureText(s).width <= max) break; }
     return size;
   };
   // Vẽ ảnh vào khung (meet, căn giữa) như <use> của SVG.
@@ -75,13 +78,29 @@
       y += 52;
       if (D.eyebrow) {
         ctx.font = '400 14.4px ' + FONT; ctx.fillStyle = '#a3202f';
-        if (draw) spaced(ctx, D.eyebrow.toUpperCase(), cx, y, 14.4 * .34);
-        y += 30;
+        if (draw) spaced(ctx, D.eyebrow.toUpperCase(), cx, y, 14.4 * .14);
+        // Nét gạch + bông hoa vàng (giống .eyebrow::after).
+        y += 17;
+        if (draw) {
+          ctx.strokeStyle = '#c9a96b'; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(cx - 61, y); ctx.lineTo(cx - 15, y); ctx.moveTo(cx + 15, y); ctx.lineTo(cx + 61, y); ctx.stroke();
+          ctx.fillStyle = '#b8924f';
+          for (var a = 0; a < 5; a++) { ctx.save(); ctx.translate(cx, y); ctx.rotate(a * Math.PI * 2 / 5); ctx.beginPath(); ctx.ellipse(0, -3.4, 1.7, 2.6, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+          ctx.beginPath(); ctx.arc(cx, y, 1.6, 0, Math.PI * 2); ctx.fill();
+        }
+        y += 6;
       }
+      // Tên viết thư pháp, "&" vàng ở giữa.
       var nm = [D.groom, D.bride].filter(Boolean);
-      var ns = Math.min.apply(null, nm.map(function (s) { return fit(ctx, s, '400', 44, W - 40); }).concat([44]));
-      ctx.font = '400 ' + ns + 'px ' + FONT; ctx.fillStyle = '#861726';
-      nm.forEach(function (s) { y += ns * 1.14; if (draw) ctx.fillText(s, cx, y - ns * .26); });
+      var ns = Math.min.apply(null, nm.map(function (s) { return fit(ctx, s, '400', 52, W - 50, SCRIPT); }).concat([52]));
+      nm.forEach(function (s, i) {
+        if (i) {
+          y += ns * .6 * .9;
+          if (draw) { ctx.font = '400 ' + (ns * .6) + 'px ' + AMP; ctx.fillStyle = '#b8924f'; ctx.fillText('&', cx, y - ns * .08); }
+        }
+        y += ns * 1.25;
+        if (draw) { ctx.font = '400 ' + ns + 'px ' + SCRIPT; ctx.fillStyle = '#861726'; ctx.fillText(s, cx, y - ns * .38); }
+      });
       if (D.date) {
         y += 30; ctx.font = '400 14.7px ' + FONT; ctx.fillStyle = '#5a1a22';
         if (draw) spaced(ctx, D.date.toUpperCase(), cx, y, 14.7 * .2);
