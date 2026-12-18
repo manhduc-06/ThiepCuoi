@@ -293,4 +293,5 @@ return array(
 	'Procession of the King — dàn dây' => 'Procession of the King — strings',
 	'Trân trọng kính mời|c.invite_greeting' => 'Dear',
 	'Trang đang được chuẩn bị' => 'Coming soon',
+	'Đến chung vui cùng gia đình' => 'To celebrate with our families',
 );

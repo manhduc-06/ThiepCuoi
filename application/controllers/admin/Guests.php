@@ -145,7 +145,7 @@ return array(
 'date' => $d ? vn_date($d) . ($t ? ' · ' . fmt_time($t) : '') : '',
 'lunar' => $d ? vn_lunar_text($d) : '',
 'greet' => __('Trân trọng kính mời'),
-'sub' => __('Đến chung vui cùng gia đình trong ngày trọng đại này'),
+'sub' => __('Đến chung vui cùng gia đình'),
 'img' => $img,
 );
 }
