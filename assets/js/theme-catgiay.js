@@ -46,6 +46,9 @@
   var btnPrev = bar.children[0], count = bar.children[1].lastElementChild, btnNext = bar.children[2];
   body.appendChild(bar);
 
+  // Màn được cho lời chúc bay lên (nếu bật ở Cài đặt): màn ít chữ. Các màn cần đọc / điền (lễ cưới, địa điểm, lịch trình,
+  // xác nhận, gửi ảnh, lời chúc, mừng cưới) và bìa thì không bay.
+  var WISH_OK = '#couple, section.quote, #gallery, footer.wd-foot';
   var cur = -1, lockUntil = 0, navBar = $('[data-nav]');
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var edges = function () {}, edgeTop = 0, edgeBottom = 0;   // gán thật ở phần lăn chuột bên dưới
@@ -95,6 +98,7 @@
     if (cur !== -1) { var hint = $('[data-music-hint]'); if (hint) hint.hidden = true; }   // như khi cuộn: khách đã tương tác -> tắt gợi ý nhạc
     cur = i;
     root.classList.toggle('cg-dark', p.el.matches('.quote'));   // ảnh nền tối -> logo + ☰ màu kem
+    root.classList.toggle('cg-quiet', !p.el.matches(WISH_OK));   // màn cần đọc -> tạm tắt lời chúc bay (xem phần cuối)
     labels();
     if (p.part === 'b') clampWishes();
     var sb = root.style.scrollBehavior;
@@ -247,6 +251,31 @@
     });
     return g;
   });
+
+  // ── Lời chúc bay lên (wedding.js tạo .wish-float, cứ ~3 giây một lời): trên điện thoại màn nhỏ, bay dày che nội dung.
+  // Điện thoại: chỉ bay ở màn ít chữ (WISH_OK), mỗi lúc một lời, cách nhau ít nhất 10 giây; lời ra không đúng lúc thì bỏ luôn.
+  (function () {
+    var narrow = window.matchMedia('(max-width: 760px)'), last = 0;
+    var watch = function (box) {
+      new MutationObserver(function (muts) {
+        muts.forEach(function (m) {
+          [].forEach.call(m.addedNodes, function (n) {
+            if (n.nodeType !== 1 || !narrow.matches) return;
+            var now = Date.now();
+            if (root.classList.contains('cg-quiet') || now - last < 10000) { n.remove(); return; }
+            last = now;
+          });
+        });
+      }).observe(box, { childList: true });
+    };
+    var box = $('.wish-float');
+    if (box) return watch(box);
+    var mo = new MutationObserver(function () {
+      var b = $('.wish-float');
+      if (b) { mo.disconnect(); watch(b); }
+    });
+    mo.observe(body, { childList: true });
+  })();
 
   window.addEventListener('keydown', function (e) {
     if (blocked() || e.altKey || e.ctrlKey || e.metaKey) return;

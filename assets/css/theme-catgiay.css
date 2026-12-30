@@ -634,6 +634,11 @@ html.cg-paged[data-theme="catgiay"].js-reveal body.wd .reveal { opacity: 1; tran
 @media (max-width: 760px) {
   [data-theme="catgiay"] .wish-float { bottom: calc(min(330px, 40vh) + env(safe-area-inset-bottom)); }
   [data-theme="catgiay"] .wf-item { animation-name: cg-wf-rise; }
+  /* Mỗi lúc một lời (theme-catgiay.js giãn nhịp), nhỏ gọn, hơi trong; sang màn cần đọc thì lời đang bay mờ đi ngay. */
+  [data-theme="catgiay"] .wish-float { width: min(250px, 66vw); transition: opacity .4s; }
+  [data-theme="catgiay"] .wf-item { padding: 6px 11px; font-size: .8rem; background: rgba(255, 252, 247, .86); box-shadow: 0 3px 12px rgba(94, 18, 28, .12); }
+  [data-theme="catgiay"] .wf-item b { font-size: .76rem; }
+  html.cg-quiet[data-theme="catgiay"] .wish-float { opacity: 0; }
 }
 @keyframes cg-wf-rise {
   0% { opacity: 0; transform: translateY(16px) scale(.92); }
