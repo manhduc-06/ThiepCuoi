@@ -245,6 +245,11 @@ html[data-theme="catgiay"] body.wd .countdown b { font: 400 2rem/1.1 var(--f-hea
   /* Màn trượt ngang khi lật: không để trang rộng ra (điện thoại sẽ thu nhỏ cả trang). Đặt cả html: overflow của body
      tự chuyển lên khung nhìn khi html để "visible", lúc đó body không tự cắt. */
   html.cg-paged, html.cg-paged body.wd { overflow-x: clip; }
+  /* Vuốt ngang để lật màn: không để trình duyệt kéo cả trang theo chiều ngang (iPhone hiện thanh cuộn ngang khi màn mới đang
+     trượt vào); vẫn cuộn dọc, vẫn chụm phóng to được. Ẩn thanh cuộn của trang — mỗi màn vừa một màn hình, thanh cuộn chỉ làm rối. */
+  html.cg-paged body.wd { touch-action: pan-y pinch-zoom; }
+  html.cg-paged { scrollbar-width: none; }
+  html.cg-paged::-webkit-scrollbar, html.cg-paged body.wd::-webkit-scrollbar { display: none; width: 0; height: 0; }
   html.cg-paged body.wd > .cg-fwd { animation: cg-page-fwd .5s ease-out both; }
   html.cg-paged body.wd > .cg-back { animation: cg-page-back .5s ease-out both; }
   html.cg-paged .wrap.cg-on { width: 100%; max-width: none; margin: 0; }

@@ -601,3 +601,12 @@ html[data-theme] body.wd.is-draft .ic-reopen { bottom: calc(164px + env(safe-are
 .wd-credit a:hover, .wd-credit a:focus-visible { opacity: 1; color: var(--accent); }
 .wd-credit-sep { margin: 0 4px; }
 body.wd[data-theme="dienanh"] .wd-foot .wd-credit::before { content: none; }
+/* Điện thoại (màn cảm ứng): chạm nút / ảnh không nháy ô xám của trình duyệt, không giữ lại hiệu ứng "rê chuột" sau khi chạm
+   (ảnh album phóng to + phủ màu, nút sẫm lại), nút không nhích xuống khi bấm — quay màn hình trông gọn. */
+body.wd { -webkit-tap-highlight-color: transparent; }
+@media (hover: none) {
+  body.wd .wd-g:hover img { transform: none; }
+  body.wd .wd-g:hover::after { opacity: 0; }
+  body.wd .btn-accent:hover { background: var(--accent); }
+  body.wd .btn:active { transform: none; }
+}

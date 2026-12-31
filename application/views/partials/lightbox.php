@@ -10,5 +10,4 @@
   <a class="lb-btn lb-dl" download title="<?= e(__('Tải ảnh gốc về máy')) ?>"><span aria-hidden="true">⤓</span> <?= e(__('Tải ảnh')) ?></a>
   <?php endif; ?>
   <span class="lb-count"></span>
-  <span class="lb-tip" aria-hidden="true"><?= e(__('Chạm 2 lần hoặc chụm 2 ngón để phóng to')) ?></span>
 </div>

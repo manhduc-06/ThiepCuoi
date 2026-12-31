@@ -198,7 +198,6 @@ return array(
 	'Ảnh sau' => 'Photo suivante',
 	'Tải ảnh gốc về máy' => 'Télécharger la photo originale',
 	'Tải ảnh' => 'Télécharger',
-	'Chạm 2 lần hoặc chụm 2 ngón để phóng to' => 'Touchez deux fois ou pincez pour zoomer',
 	'Thử sai nhiều lần quá. Bạn thử lại sau ít phút nhé.' => 'Trop de tentatives incorrectes. Veuillez réessayer dans quelques minutes.',
 	'Mật khẩu chưa đúng.' => 'Mot de passe incorrect.',
 	'Chủ nhà đã tắt tải ảnh về.' => 'Les mariés ont désactivé le téléchargement des photos.',

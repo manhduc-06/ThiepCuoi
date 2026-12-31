@@ -195,7 +195,6 @@ return array(
 	'Ảnh sau' => '下一张',
 	'Tải ảnh gốc về máy' => '下载原图',
 	'Tải ảnh' => '下载',
-	'Chạm 2 lần hoặc chụm 2 ngón để phóng to' => '双击或双指缩放',
 	'Thử sai nhiều lần quá. Bạn thử lại sau ít phút nhé.' => '错误次数过多，请几分钟后再试。',
 	'Mật khẩu chưa đúng.' => '密码不正确。',
 	'Chủ nhà đã tắt tải ảnh về.' => '新人已关闭照片下载。',

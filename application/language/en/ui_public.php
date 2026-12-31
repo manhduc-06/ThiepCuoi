@@ -200,7 +200,6 @@ return array(
 	'Ảnh sau' => 'Next photo',
 	'Tải ảnh gốc về máy' => 'Download the original photo',
 	'Tải ảnh' => 'Download',
-	'Chạm 2 lần hoặc chụm 2 ngón để phóng to' => 'Double-tap or pinch to zoom',
 	'Thử sai nhiều lần quá. Bạn thử lại sau ít phút nhé.' => 'Too many wrong attempts. Please try again in a few minutes.',
 	'Mật khẩu chưa đúng.' => 'Incorrect password.',
 	'Chủ nhà đã tắt tải ảnh về.' => 'The couple has turned off photo downloads.',

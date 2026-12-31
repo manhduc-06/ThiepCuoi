@@ -15,6 +15,15 @@
     };
     // Chuyển trang (album -> trang chủ) không phát lại nhạc từ đầu: nhớ vị trí đang nghe trong phiên.
     var resumed = false, pendingAt = null;   // pendingAt: vị trí cũ đang chờ tua tới (chưa tua xong)
+    // Tải lại trang (F5 / kéo xuống làm mới) = mở lại thiệp -> nhạc phát lại từ đầu (từ "Phát từ"), không nối tiếp chỗ đang nghe.
+    var reloaded = (function () {
+      try {
+        var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        if (nav) return nav.type === 'reload';
+        return !!(performance.navigation && performance.navigation.type === 1);
+      } catch (e) { return false; }
+    })();
+    if (reloaded) { try { sessionStorage.removeItem('wd-music-pos'); } catch (e) { /* chế độ riêng tư */ } }
     var startOf = function (audio) { return Math.max(0, parseFloat(audio.getAttribute('data-start')) || 0); };
     var resume = function (audio) {
       if (resumed) return;

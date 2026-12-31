@@ -196,13 +196,7 @@ legend { font-weight: 600; padding: 0 6px; }
 .lb-prev { left: 12px; top: 50%; transform: translateY(-50%); }
 .lb-next { right: 12px; top: 50%; transform: translateY(-50%); }
 .lb-count { position: absolute; top: 24px; left: 16px; color: #ddd; font-size: .9375rem; }
-/* M1-GUEST-08: gợi ý nằm trên ảnh -> viên nền tối mờ + chữ trắng, đọc được trên ảnh sáng. */
-.lb-tip { position: absolute; top: 70px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); box-sizing: border-box;
-  text-align: center; color: #fff; background: rgba(0, 0, 0, .62); padding: 8px 14px; border-radius: 999px; font-size: .875rem; line-height: 1.35; pointer-events: none;
-  animation: lb-tip 4s ease forwards; }
-@keyframes lb-tip { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
-@media (hover: hover) and (pointer: fine) { .lb-tip { display: none; } }
-.lb.is-zoomed .lb-prev, .lb.is-zoomed .lb-next, .lb.is-zoomed .lb-tip, .lb.is-single .lb-prev, .lb.is-single .lb-next { display: none; }
+.lb.is-zoomed .lb-prev, .lb.is-zoomed .lb-next, .lb.is-single .lb-prev, .lb.is-single .lb-next { display: none; }
 @media (max-width: 560px) {
   .lb-prev, .lb-next { width: 48px; height: 48px; top: auto; bottom: calc(64px + env(safe-area-inset-bottom, 0px)); transform: none; background: rgba(255,255,255,.16); }
   .lb-prev { left: 16px; } .lb-next { right: 16px; }
